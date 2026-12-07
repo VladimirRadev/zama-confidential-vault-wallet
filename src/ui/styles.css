@@ -125,3 +125,10 @@ input[type="password"] { min-width: 22rem; }
 .raw pre { max-height: 400px; overflow: auto; font-size: 0.75rem; background: #faf9fd; padding: 0.6rem; border-radius: 8px; }
 .setup .card h2 { margin-bottom: 0.3rem; }
 .toggle input { min-width: 0; }
+@media (max-width: 700px) {
+  .topbar { flex-wrap: wrap; gap: 0.6rem; padding: 0.6rem 0.8rem; position: static; }
+  .topbar nav { flex: 1 1 auto; }
+  .timeline { position: static; max-height: 50vh; }
+  input[type="password"] { min-width: 0; width: 100%; }
+  .vaults { grid-template-columns: 1fr; }
+}

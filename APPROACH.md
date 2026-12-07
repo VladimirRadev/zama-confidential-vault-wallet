@@ -43,9 +43,27 @@ sources, which still found 8 imprecisions), and it surfaced facts a partner's se
 
 ## Friction log
 
-Kept while working (times in Sofia time, 2026-12-07). The raw log with every entry is below, lightly edited.
+Kept while working (times in Sofia time, 2026-12-07), lightly edited.
 
-_FRICTION_LOG_
+| Time | What happened | What I would change |
+| --- | --- | --- |
+| 14:25 | Install: `@zama-fhe/react-sdk` lists `wagmi` as a peer dependency, marked optional. No issue. | Nothing. |
+| 14:28 | The first group deposit from Node (`node()` relayer) worked first try in 60 s: one call, one transaction, a batch per leg. | Nothing; this is the best part of the SDK. |
+| 14:30 | Who is allowed on which handle is written nowhere. I read the sources from Sourcify and decoded the ACL contract's events (103 logs in one join). | See the main point above. |
+| 14:35 | cUSDC is an upgradeable `ConfidentialWrapper` with owner-managed observers that get wildcard user-decryption delegation. The vault trust model page does not mention it. `observers()` is empty on Sepolia and mainnet today. | One paragraph on the trust model page, with the `observers()` read to monitor. |
+| 14:44 | Vite build warns about `node:url` (from `@fhevm/sdk` `wasmBaseUrl.js`) and bundles two base64 copies of the TFHE WASM (1.3 MB gzip each) plus a 4.9 MB encrypt worker. | A size budget and a recommended `wasmAssetLoadMode` for static hosts in the configuration guide. |
+| 14:45 | The browser needed no proxy: the Sepolia relayer accepts browser requests, and the SDK fell back to single-threaded WASM on a page without COOP/COEP. | Nothing. |
+| 14:46 | `decodeAclEvents` / `ACL_TOPICS` cover only delegation events, not `Allowed` / `AllowedForDecryption`. | A grants decoder (see above). |
+| 14:50 | Decrypting 11 s after the shield failed with `NotEntitledError` ("This is not a transient failure ... needs an on-chain ACL grant"). The grant was on chain; it had not reached the KMS yet. 66 s after the shield it worked. | Say "if the grant is less than a minute old, retry" in the error, or retry inside `decryptValues` for a short window. The app now retries for a minute. |
+| 15:08 | The keepers batch dispatches, callbacks and claims of about 8 batchers into one Multicall3 `aggregate3` transaction, from two EOAs. A partner linking "your batch was dispatched" to Etherscan lands on a 127-log transaction about other vaults. | One sentence and the keeper addresses in batch-lifecycle.md. |
+| 15:09 | Keeper claims arrived 2 min 12 s to 2 min 24 s after settlement, and the keeper received no grant. | Nothing; good story for PMs. |
+| 15:17 | The keeper does not recover positions of canceled batches on Sepolia (0 `Quit` events in about 30 h on both USDC deposit batchers), while the SDK overview says a keeper "recovers their deposits from a canceled batch". | Align the sentence with what the operator does, or recover on Sepolia too. The UI must offer the quit. |
+| 15:17 | publicnode's Sepolia RPC refuses `eth_getLogs` older than about 40 000 blocks ("pruned history unavailable"). | A note on RPC requirements for following batches and showing history. |
+| 15:30 | An independent review of my ACL statements against the sources still found 8 imprecisions, for example: at dispatch the handle made publicly decryptable is the burned amount (a new handle), not the batch total handle; a claim resets the position only if the payout is non-zero. | The access-control page proposed above. |
+| 16:10 | Another address joined the RWA Lending batch directly, so the public total was 11, not our 10, and the keeper claimed for both of us in one multicall. My recorder first mixed that user's claim grants into ours. | Same Multicall3 note. |
+| 16:10 | The Frontier decoy batch held only our encrypted zero, decrypted to 0 and was canceled, which shows where our money went. The confidentiality page covers a lone depositor but not an empty decoy batch. | Add the empty-decoy case to "Known limits", and expose batch participant counts in the SDK so a wallet can warn its users. |
+| (not SDK) | pnpm 11 refuses to run scripts while esbuild's postinstall is unapproved (`ERR_PNPM_IGNORED_BUILDS`). | Fixed with `allowBuilds: { esbuild: false }`. |
+
 
 ## What went well
 
