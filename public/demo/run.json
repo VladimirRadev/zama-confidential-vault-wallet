@@ -183,13 +183,13 @@
           "contract": "0x7c5BF43B851c1dff1a4feE8dB225b87f2C223639"
         },
         {
-          "handle": "0x292be8cc6e10de8b066f3f9b01b0c34c96dffad5e4ff0000000000aa36a70500",
-          "label": "cUSDC total supply after this transaction",
+          "handle": "0x34722f23f647a232c22e496658e3ed34b13551cd07ff0000000000aa36a70500",
+          "label": "You (wallet user): cUSDC balance after this transaction",
           "contract": "0x7c5BF43B851c1dff1a4feE8dB225b87f2C223639"
         },
         {
-          "handle": "0x34722f23f647a232c22e496658e3ed34b13551cd07ff0000000000aa36a70500",
-          "label": "You (wallet user): cUSDC balance after this transaction",
+          "handle": "0x292be8cc6e10de8b066f3f9b01b0c34c96dffad5e4ff0000000000aa36a70500",
+          "label": "cUSDC total supply after this transaction",
           "contract": "0x7c5BF43B851c1dff1a4feE8dB225b87f2C223639"
         }
       ],
@@ -285,7 +285,7 @@
       "phase": "deposit",
       "title": "Show your private amounts",
       "userText": "Your device shows you your private amounts. Only you see them.",
-      "partnerText": "User decryption: the SDK sends the handles, the signed permit and the transport public key to the relayer. The relayer forwards the request to the Zama KMS, which checks the ACL (the user and the contract must both be allowed on each handle) and returns the values re-encrypted under the transport key. The SDK decrypts them locally. The relayer and the KMS see ciphertexts only.",
+      "partnerText": "User decryption: the SDK sends the handles, the signed permit and the transport public key to the relayer. The relayer forwards the request to the Zama KMS, which checks the ACL (the user and the contract must both be allowed on each handle) and returns the values re-encrypted under the transport key. The SDK decrypts them locally. The relayer only sees ciphertexts; the KMS is a threshold system, so no single KMS party learns the cleartext.",
       "whoCanDecrypt": [
         "These values were allowed to you by FHE.allow in the transactions above, and to the contract named in the request. That pair is what the KMS checks.",
         "Shown in clear here only because this is our own recorded run."
@@ -332,9 +332,9 @@
       "partnerText": "One transaction from the user: cUSDC.confidentialTransferAndCall(router, total, proof, data). The SDK encrypted the total for cUSDC and one amount per vault of the group for the router: the chosen vault's amount and an encrypted zero for the other (decoy leg). The router verifies every leg against the user (verifyInput with the user as the owner), and joins each deposit batcher with its leg through batcher.join(user, leg). It then sweeps any remainder back to the user.",
       "whoCanDecrypt": [
         "You: your position in each batch (both legs, the zero included), the joined amounts, your new cUSDC balance and the amount you sent. Decrypt both legs together, so the relayer cannot tell which vault you care about.",
-        "Each batch total is allowed only to contracts: its batcher (FHE.allowThis), and when a join is the first of its batch the total is the same handle as the transferred amount, so the router and cUSDC hold it too. No account is allowed on it, so nobody can user-decrypt it before dispatch makes it public.",
-        "The router, the batchers and cUSDC hold persistent grants so they can compute on the values later. Contracts do not decrypt; the only decryption a contract triggers here is the batch total at dispatch.",
-        "The keeper and Zama gain no access."
+        "Each batch total is allowed only to contracts: its batcher (FHE.allowThis), and when a join is the first of its batch the total is the same handle as the transferred amount, so the router and cUSDC hold it too. No account is allowed on it. While cUSDC has no observers (none on 2026-12-07), nobody can user-decrypt it before dispatch.",
+        "The router, the batchers and cUSDC hold persistent grants because every ERC-7984 transfer allows both parties and the token (_update). Only the batcher uses its grants later. Contracts do not request decryption; the only decryption triggered here is the batch total, at dispatch.",
+        "The keeper gains no access. cUSDC's owner could add observers with wildcard decryption rights over values cUSDC is allowed on; observers() is empty today."
       ],
       "startedAt": 1796648772981,
       "endedAt": 1796648808000,
@@ -366,7 +366,7 @@
         },
         {
           "handle": "0x4a75fb1d211ab4f7d4578b422031d70d4d5f95299dff0000000000aa36a70500",
-          "label": "amount cUSDC moved from Vault router to RWA Lending deposit batcher",
+          "label": "amount cUSDC moved from Vault router to RWA Lending deposit batcher; the same handle is also total of RWA Lending deposit batcher batch #2112",
           "contract": "0x7c5BF43B851c1dff1a4feE8dB225b87f2C223639"
         },
         {
@@ -376,7 +376,7 @@
         },
         {
           "handle": "0xedd33231160d755921c283175bcadadd4faa222a26ff0000000000aa36a70500",
-          "label": "amount cUSDC moved from Vault router to Frontier deposit batcher",
+          "label": "amount cUSDC moved from Vault router to Frontier deposit batcher; the same handle is also total of Frontier deposit batcher batch #2112",
           "contract": "0x7c5BF43B851c1dff1a4feE8dB225b87f2C223639"
         },
         {
@@ -400,9 +400,14 @@
           "contract": "0x7c5BF43B851c1dff1a4feE8dB225b87f2C223639"
         },
         {
-          "handle": "0x82136ee8f1545bc4bf8152546b42ff19559836489eff0000000000aa36a70500",
-          "label": "Frontier deposit batcher: cUSDC balance after this transaction",
-          "contract": "0x7c5BF43B851c1dff1a4feE8dB225b87f2C223639"
+          "handle": "0xa25dcb1ccae2082dec3036fe02d1ede4db43094c7bff0000000000aa36a70500",
+          "label": "your position in RWA Lending deposit batcher batch #2112",
+          "contract": "0x64D3E697543C03AA37639d671A46F521C3b0e6Fe"
+        },
+        {
+          "handle": "0x2b03e9cf3851a7d6ea034a91f441a4f62f02e9028fff0000000000aa36a70500",
+          "label": "your position in Frontier deposit batcher batch #2112",
+          "contract": "0x6e4e16009438B869D73991b415C2de103d7F1a66"
         },
         {
           "handle": "0x821810989e98d5faff509b03869e125dbbb135d608ff0000000000aa36a70500",
@@ -412,6 +417,11 @@
         {
           "handle": "0x8064e729ee43f65cf2b9992aa6e64f6ecc0a894139ff0000000000aa36a70500",
           "label": "RWA Lending deposit batcher: cUSDC balance after this transaction",
+          "contract": "0x7c5BF43B851c1dff1a4feE8dB225b87f2C223639"
+        },
+        {
+          "handle": "0x82136ee8f1545bc4bf8152546b42ff19559836489eff0000000000aa36a70500",
+          "label": "Frontier deposit batcher: cUSDC balance after this transaction",
           "contract": "0x7c5BF43B851c1dff1a4feE8dB225b87f2C223639"
         },
         {
@@ -430,19 +440,9 @@
           "contract": "0x7c5BF43B851c1dff1a4feE8dB225b87f2C223639"
         },
         {
-          "handle": "0xa25dcb1ccae2082dec3036fe02d1ede4db43094c7bff0000000000aa36a70500",
-          "label": "intermediate value inside this transaction",
-          "contract": "0x64D3E697543C03AA37639d671A46F521C3b0e6Fe"
-        },
-        {
           "handle": "0x3ced4d805929c9404e95cd9149497b9a6b768078d1ff0000000000aa36a70500",
           "label": "intermediate cUSDC balance of Vault router inside this transaction",
           "contract": "0x7c5BF43B851c1dff1a4feE8dB225b87f2C223639"
-        },
-        {
-          "handle": "0x2b03e9cf3851a7d6ea034a91f441a4f62f02e9028fff0000000000aa36a70500",
-          "label": "intermediate value inside this transaction",
-          "contract": "0x6e4e16009438B869D73991b415C2de103d7F1a66"
         },
         {
           "handle": "0xcbea43405c252b934551dcc18e9e767b430a518540ff0000000000aa36a70500",
@@ -557,7 +557,7 @@
         },
         {
           "handle": "0x4a75fb1d211ab4f7d4578b422031d70d4d5f95299dff0000000000aa36a70500",
-          "handleLabel": "amount cUSDC moved from Vault router to RWA Lending deposit batcher",
+          "handleLabel": "amount cUSDC moved from Vault router to RWA Lending deposit batcher; the same handle is also total of RWA Lending deposit batcher batch #2112",
           "grantee": "0xD5BBFF95F3401aeC3B111664F6b72EdAe73814e8",
           "grantedBy": "0x7c5BF43B851c1dff1a4feE8dB225b87f2C223639",
           "call": "FHE.allow",
@@ -566,7 +566,7 @@
         },
         {
           "handle": "0x4a75fb1d211ab4f7d4578b422031d70d4d5f95299dff0000000000aa36a70500",
-          "handleLabel": "amount cUSDC moved from Vault router to RWA Lending deposit batcher",
+          "handleLabel": "amount cUSDC moved from Vault router to RWA Lending deposit batcher; the same handle is also total of RWA Lending deposit batcher batch #2112",
           "grantee": "0x64D3E697543C03AA37639d671A46F521C3b0e6Fe",
           "grantedBy": "0x7c5BF43B851c1dff1a4feE8dB225b87f2C223639",
           "call": "FHE.allow",
@@ -575,7 +575,7 @@
         },
         {
           "handle": "0x4a75fb1d211ab4f7d4578b422031d70d4d5f95299dff0000000000aa36a70500",
-          "handleLabel": "amount cUSDC moved from Vault router to RWA Lending deposit batcher",
+          "handleLabel": "amount cUSDC moved from Vault router to RWA Lending deposit batcher; the same handle is also total of RWA Lending deposit batcher batch #2112",
           "grantee": "0x7c5BF43B851c1dff1a4feE8dB225b87f2C223639",
           "grantedBy": "0x7c5BF43B851c1dff1a4feE8dB225b87f2C223639",
           "call": "FHE.allowThis",
@@ -584,7 +584,7 @@
         },
         {
           "handle": "0x4a75fb1d211ab4f7d4578b422031d70d4d5f95299dff0000000000aa36a70500",
-          "handleLabel": "amount cUSDC moved from Vault router to RWA Lending deposit batcher",
+          "handleLabel": "amount cUSDC moved from Vault router to RWA Lending deposit batcher; the same handle is also total of RWA Lending deposit batcher batch #2112",
           "grantee": "0x64D3E697543C03AA37639d671A46F521C3b0e6Fe",
           "grantedBy": "0x64D3E697543C03AA37639d671A46F521C3b0e6Fe",
           "call": "FHE.allowThis",
@@ -593,7 +593,7 @@
         },
         {
           "handle": "0xa25dcb1ccae2082dec3036fe02d1ede4db43094c7bff0000000000aa36a70500",
-          "handleLabel": "intermediate value inside this transaction",
+          "handleLabel": "your position in RWA Lending deposit batcher batch #2112",
           "grantee": "0x64D3E697543C03AA37639d671A46F521C3b0e6Fe",
           "grantedBy": "0x64D3E697543C03AA37639d671A46F521C3b0e6Fe",
           "call": "FHE.allowThis",
@@ -611,7 +611,7 @@
         },
         {
           "handle": "0xa25dcb1ccae2082dec3036fe02d1ede4db43094c7bff0000000000aa36a70500",
-          "handleLabel": "intermediate value inside this transaction",
+          "handleLabel": "your position in RWA Lending deposit batcher batch #2112",
           "grantee": "0x0Ce41686BdC551F930BA1DDeB4637B1368849116",
           "grantedBy": "0x64D3E697543C03AA37639d671A46F521C3b0e6Fe",
           "call": "FHE.allow",
@@ -665,7 +665,7 @@
         },
         {
           "handle": "0xedd33231160d755921c283175bcadadd4faa222a26ff0000000000aa36a70500",
-          "handleLabel": "amount cUSDC moved from Vault router to Frontier deposit batcher",
+          "handleLabel": "amount cUSDC moved from Vault router to Frontier deposit batcher; the same handle is also total of Frontier deposit batcher batch #2112",
           "grantee": "0xD5BBFF95F3401aeC3B111664F6b72EdAe73814e8",
           "grantedBy": "0x7c5BF43B851c1dff1a4feE8dB225b87f2C223639",
           "call": "FHE.allow",
@@ -674,7 +674,7 @@
         },
         {
           "handle": "0xedd33231160d755921c283175bcadadd4faa222a26ff0000000000aa36a70500",
-          "handleLabel": "amount cUSDC moved from Vault router to Frontier deposit batcher",
+          "handleLabel": "amount cUSDC moved from Vault router to Frontier deposit batcher; the same handle is also total of Frontier deposit batcher batch #2112",
           "grantee": "0x6e4e16009438B869D73991b415C2de103d7F1a66",
           "grantedBy": "0x7c5BF43B851c1dff1a4feE8dB225b87f2C223639",
           "call": "FHE.allow",
@@ -683,7 +683,7 @@
         },
         {
           "handle": "0xedd33231160d755921c283175bcadadd4faa222a26ff0000000000aa36a70500",
-          "handleLabel": "amount cUSDC moved from Vault router to Frontier deposit batcher",
+          "handleLabel": "amount cUSDC moved from Vault router to Frontier deposit batcher; the same handle is also total of Frontier deposit batcher batch #2112",
           "grantee": "0x7c5BF43B851c1dff1a4feE8dB225b87f2C223639",
           "grantedBy": "0x7c5BF43B851c1dff1a4feE8dB225b87f2C223639",
           "call": "FHE.allowThis",
@@ -692,7 +692,7 @@
         },
         {
           "handle": "0xedd33231160d755921c283175bcadadd4faa222a26ff0000000000aa36a70500",
-          "handleLabel": "amount cUSDC moved from Vault router to Frontier deposit batcher",
+          "handleLabel": "amount cUSDC moved from Vault router to Frontier deposit batcher; the same handle is also total of Frontier deposit batcher batch #2112",
           "grantee": "0x6e4e16009438B869D73991b415C2de103d7F1a66",
           "grantedBy": "0x6e4e16009438B869D73991b415C2de103d7F1a66",
           "call": "FHE.allowThis",
@@ -701,7 +701,7 @@
         },
         {
           "handle": "0x2b03e9cf3851a7d6ea034a91f441a4f62f02e9028fff0000000000aa36a70500",
-          "handleLabel": "intermediate value inside this transaction",
+          "handleLabel": "your position in Frontier deposit batcher batch #2112",
           "grantee": "0x6e4e16009438B869D73991b415C2de103d7F1a66",
           "grantedBy": "0x6e4e16009438B869D73991b415C2de103d7F1a66",
           "call": "FHE.allowThis",
@@ -719,7 +719,7 @@
         },
         {
           "handle": "0x2b03e9cf3851a7d6ea034a91f441a4f62f02e9028fff0000000000aa36a70500",
-          "handleLabel": "intermediate value inside this transaction",
+          "handleLabel": "your position in Frontier deposit batcher batch #2112",
           "grantee": "0x0Ce41686BdC551F930BA1DDeB4637B1368849116",
           "grantedBy": "0x6e4e16009438B869D73991b415C2de103d7F1a66",
           "call": "FHE.allow",
@@ -911,6 +911,18 @@
         },
         {
           "handle": "0x",
+          "handleLabel": "amount received by each batcher",
+          "grantee": "0x0000000000000000000000000000000000000000",
+          "grantedBy": "0x0000000000000000000000000000000000000000",
+          "call": "FHE.allowTransient",
+          "persistent": false,
+          "source": "contract-source",
+          "granteeText": "Deposit batcher of that leg",
+          "byText": "cUSDC",
+          "why": "confidentialTransferFrom returns the transferred handle to its caller (FHE.allowTransient(transferred, msg.sender))."
+        },
+        {
+          "handle": "0x",
           "handleLabel": "joined amount",
           "grantee": "0x0000000000000000000000000000000000000000",
           "grantedBy": "0x0000000000000000000000000000000000000000",
@@ -920,6 +932,18 @@
           "granteeText": "Vault router",
           "byText": "Deposit batcher",
           "why": "join() returns the joined handle to its caller."
+        },
+        {
+          "handle": "0x",
+          "handleLabel": "net amount of the transfer (sent minus refund)",
+          "grantee": "0x0000000000000000000000000000000000000000",
+          "grantedBy": "0x0000000000000000000000000000000000000000",
+          "call": "FHE.allowTransient",
+          "persistent": false,
+          "source": "contract-source",
+          "granteeText": "You (msg.sender)",
+          "byText": "cUSDC",
+          "why": "confidentialTransferAndCall returns it with FHE.allowTransient only; you keep persistent rights on the sent amount and the refund."
         }
       ],
       "batches": [

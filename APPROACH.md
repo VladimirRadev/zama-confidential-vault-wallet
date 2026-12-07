@@ -11,13 +11,13 @@ computation, never decryption". To get the real answer I had to:
    `VaultBatcherConfidential`, OpenZeppelin's `BatcherConfidential` (0.5.3), `VaultBatcherConfidentialRouter`,
    `ERC7984Upgradeable._update` and `ConfidentialWrapper`.
 2. Find the FHEVM ACL contract address in the SDK's chain preset, fetch its ABI, and decode its `Allowed(caller, account, handle)`
-   and `AllowedForDecryption(caller, handles)` events from our receipts. One group deposit emits **103 logs and 44 persistent
-   grants** over about 20 distinct handles; nothing names them.
+   and `AllowedForDecryption(caller, handles)` events from our receipts. One group deposit emits **103 logs and 45 persistent
+   grants** over 19 distinct handles; nothing names them.
 3. Name each handle by matching it against the `Joined` / `ConfidentialTransfer` events and against `confidentialBalanceOf`,
    `deposits` and `totalDeposits` read at the transaction's block (`src/core/annotate.ts`).
 
-That took roughly an hour and a half of the five hours, and it surfaced three facts a partner's security review would want up
-front:
+That took about an hour of the working time (reading, decoding, then an independent review of my statements against the
+sources, which still found 8 imprecisions), and it surfaced facts a partner's security review would want up front:
 
 - **The first join of a batch makes the batch total the same handle as the joined amount** (`FHESafeMath.tryIncrease` returns
   `delta` when the old total is uninitialized), so that total also carries the transfer's grants to the router and cUSDC. Harmless

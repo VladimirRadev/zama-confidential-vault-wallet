@@ -63,12 +63,12 @@ export class EarnFlow {
 
   #annotations = new Map<string, Promise<Annotation>>();
 
-  async #annotate(hash: Hex, focus?: Address): Promise<Annotation> {
+  async #annotate(hash: Hex, focus?: Address, extraBatches: BatchInfo[] = []): Promise<Annotation> {
     const key = `${hash}:${focus ?? ""}`;
     if (!this.#annotations.has(key))
       this.#annotations.set(
         key,
-        annotateTx({ publicClient: this.d.publicClient, user: this.d.account, labels: this.run.labels, batches: this.#batches() }, hash, focus),
+        annotateTx({ publicClient: this.d.publicClient, user: this.d.account, labels: this.run.labels, batches: [...this.#batches(), ...extraBatches] }, hash, focus),
       );
     return this.#annotations.get(key)!;
   }
@@ -111,7 +111,8 @@ export class EarnFlow {
   }
 
   async #recordTx(kind: StepKind, phase: Phase, hash: Hex, extra: Partial<RunStep> = {}, startedAt?: number, focus?: Address) {
-    const a = await this.#annotate(hash, focus);
+    // The join's own batches are not in the log yet: pass them so its position handles get named.
+    const a = await this.#annotate(hash, focus, extra.batches ?? []);
     const viaMulticall = a.innerCount !== undefined && focus;
     const contract = viaMulticall
       ? {
