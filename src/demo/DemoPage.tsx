@@ -3,6 +3,7 @@ import type { RunLog, RunStep } from "../core/runlog";
 import { StepView, name } from "../ui/StepView";
 import { duration, short, sofiaDateTime, sofiaTime, addrUrl } from "../ui/format";
 import { usePartnerMode } from "../ui/partner-mode";
+import { AccessSummary } from "./AccessSummary";
 
 /**
  * Demo mode: replays our own recorded Sepolia run (public/demo/run.json) step by step.
@@ -126,6 +127,9 @@ export function DemoPage() {
           </div>
           <div className="card">
             <StepView run={run} step={step} />
+          </div>
+          <div className="raw">
+            <AccessSummary />
           </div>
           {partner && (
             <details className="card raw">
