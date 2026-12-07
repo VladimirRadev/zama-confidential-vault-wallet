@@ -9,6 +9,7 @@ import { createPublicClient, http, type Address } from "viem";
 import { sepolia } from "viem/chains";
 import { DEFAULT_RPC } from "../src/core/addresses";
 import { annotateTx } from "../src/core/annotate";
+import { batchParticipants, participantsNote } from "../src/core/lifecycle";
 import { toJson, type BatchInfo, type RunLog } from "../src/core/runlog";
 
 const file = process.argv[2]!;
@@ -24,6 +25,13 @@ for (const s of run.steps) {
   const a = await annotateTx({ publicClient, user: run.account, labels: run.labels, batches }, s.tx.hash, focus);
   s.grants = [...a.grants, ...(s.grants ?? []).filter((g) => !g.persistent)];
   s.handles = a.handles;
+  if ((s.kind === "finalize" || s.kind === "cancel") && s.batches?.[0]) {
+    const b = s.batches[0];
+    const join = run.steps.find((j) => (j.kind === "deposit" || j.kind === "redeem") && j.batches?.some((x) => x.batcher === b.batcher && x.batchId === b.batchId));
+    const from = BigInt(join?.tx?.block ?? s.tx.block) - 600n;
+    const note = participantsNote(await batchParticipants(publicClient, b.batcher as Address, BigInt(b.batchId), from), run.account);
+    s.notes = [...(s.notes ?? []).filter((n) => !n.startsWith("Participants in this batch")), note];
+  }
   console.log(`${s.kind.padEnd(18)} ${a.grants.length} grants, ${a.handles.length} handles`);
 }
 writeFileSync(file, toJson(run));

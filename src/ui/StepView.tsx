@@ -80,7 +80,7 @@ export function StepView({ run, step }: { run: RunLog; step: RunStep }) {
             <div className="label">Contract called</div>
             <div>
               <Addr run={run} a={step.contract.address} />
-              <div className="muted small mono">{step.contract.fn}()</div>
+              <div className="muted small mono">{step.contract.fn.includes(" ") ? step.contract.fn : `${step.contract.fn}()`}</div>
             </div>
           </div>
         )}

@@ -1,7 +1,7 @@
 # Larkspur Wallet Earn: private stablecoin yield on Zama confidential vaults
 
-- **Hosted app (live + demo replay):** _HOSTED_URL_ (demo replay: _HOSTED_URL_/#/demo)
-- **Video walkthrough (6 to 8 min):** _VIDEO_URL_
+- **Hosted app (live + demo replay):** https://vladimirradev.github.io/zama-confidential-vault-wallet/ (demo replay without a wallet: https://vladimirradev.github.io/zama-confidential-vault-wallet/#/demo)
+- **Video walkthrough (6 to 8 min):** _link to be added_
   The narration in the video is Vladimir's AI avatar (his own face and voice model).
 
 Larkspur Wallet is a **fictional** self-custodial wallet. This repository is its "Earn" screen: a user moves USDC into a private
@@ -9,7 +9,11 @@ balance, deposits it into a yield vault through Zama's Confidential Vault protoc
 shares arrive, and withdraws again through a redeem batch. It runs on Sepolia against the protocol's staging deployment, with the
 Zama SDK from npm (`@zama-fhe/sdk@3.9.2`, `@zama-fhe/react-sdk@3.9.2`, the `latest` dist-tag on 2026-12-07).
 
-_RUN_SUMMARY_
+**Our recorded run (Sepolia, 2026-12-07, Sofia time).** Embedded wallet `0x0Ce41686BdC551F930BA1DDeB4637B1368849116`.
+Shield 20 USDC at 14:50, deposit 10 into RWA Lending through the group at 15:06:48, batch dispatched at 16:03 (after 56 min 12 s),
+settled at 16:05, shares delivered by the keeper at 16:07:12; withdrawal of the 10 shares at 16:09, dispatched at 17:03 (after
+54 min), settled at 17:05, dollars delivered at 17:07:12; 20 USDC back to the public balance at 17:08:36. 19 transactions: 9 sent
+by the user, 10 by the protocol's keepers. Every step, with its grants, is in [`public/demo/run.json`](public/demo/run.json).
 
 ## Why a wallet, and what was adapted
 
@@ -68,6 +72,9 @@ Node scripts (they read `PRIVATE_KEY` or `WALLET_FILE` from `.env`; the key is n
 | `scripts/watch-batch.ts` | Polls one batch's lifecycle events every 60 s (chain reads only). |
 | `scripts/annotate-tx.ts` | Prints every persistent ACL grant of a transaction, with each handle named. |
 | `scripts/follow-run.ts` | Rebuilds or extends a run log from the chain: adopts a join by hash and records its dispatch, settle or cancel, claim and recover transactions. |
+| `scripts/reannotate.ts` | Rebuilds the grants, handle names and batch participant notes of a recorded run from the chain. |
+| `scripts/refresh-copy.ts` | Re-applies the current wording of `src/core/copy.ts` to a recorded run (facts unchanged). |
+| `scripts/run-table.ts` | Prints a recorded run as the Markdown table below. |
 
 ### Hosting
 
@@ -105,7 +112,48 @@ Sepolia staging deployment, from the [Contract Addresses](https://docs.zama.org/
 
 ## Transactions of our recorded run
 
-_RUN_TXS_
+The keepers' transactions are Multicall3 `aggregate3` batches that serve several vaults at once; the demo shows the inner call
+for our batcher. Keeper addresses seen: `0xa90b53dd02b09eb978764ac136a6c59326bf78b7` (dispatch, and some claims) and
+`0x974b27af6914f9a5976c777d840ff5f406f3f828` (callbacks, and some claims).
+
+| # | Time (Sofia) | Step | Sent by | Transaction |
+| --- | --- | --- | --- | --- |
+| 1 | 14:49:16 | Open the Earn screen | no transaction |  |
+| 2 | 14:49:36 | Get test USDC | user | [`0x8f2d25d56878a2e808d7c52d9a4bb239dc4a5b76825345d7f6b2f03f45e482f3`](https://sepolia.etherscan.io/tx/0x8f2d25d56878a2e808d7c52d9a4bb239dc4a5b76825345d7f6b2f03f45e482f3) |
+| 3 | 14:49:48 | Allow the private balance to take your USDC | user | [`0x19abc601835c0c8a56865618f9a23a282d7807228350c5a518647cf79788a78e`](https://sepolia.etherscan.io/tx/0x19abc601835c0c8a56865618f9a23a282d7807228350c5a518647cf79788a78e) |
+| 4 | 14:50:12 | Move dollars into your private balance | user | [`0x5bcf777dccf6764b75d7b50cf5a27df7d686dbffede9d26a8ce182114b842174`](https://sepolia.etherscan.io/tx/0x5bcf777dccf6764b75d7b50cf5a27df7d686dbffede9d26a8ce182114b842174) |
+| 5 | 14:50:23 | Allow this device to show your private amounts | user (EIP-712 signature, no transaction) |  |
+| 6 | 14:51:18 | Show your private amounts | no transaction |  |
+| 7 | 15:06:48 | Deposit into the vault, privately | user | [`0xbca1010197b4ff77fde887f9ba392d5de49b298104dd2a99e05437ee9cb27184`](https://sepolia.etherscan.io/tx/0xbca1010197b4ff77fde887f9ba392d5de49b298104dd2a99e05437ee9cb27184) |
+| 8 | 15:06:48 to 16:03:00 | Waiting for the batch to close | (wait: 56 min 12 s) | |
+| 9 | 16:03:00 | The group is sent to the vault (RWA Lending, your chosen vault) | keeper `0xa90b53dd…` | [`0x20a12717f9bf9a7fd6a29348381e050caa42f7e49ed88e9b1c4b754912d5c86e`](https://sepolia.etherscan.io/tx/0x20a12717f9bf9a7fd6a29348381e050caa42f7e49ed88e9b1c4b754912d5c86e) |
+| 10 | 16:03:00 to 16:05:00 | Waiting for the total to be decrypted and settled | (wait: 2 min 0 s) | |
+| 11 | 16:05:00 | The vault takes the group's deposit (RWA Lending, your chosen vault) | keeper `0x974b27af…` | [`0xbbefbdd6b9d44a26cfb3c79180004859d025eb70feaba99924e4abbb3e0ef674`](https://sepolia.etherscan.io/tx/0xbbefbdd6b9d44a26cfb3c79180004859d025eb70feaba99924e4abbb3e0ef674) |
+| 12 | 16:05:00 | The group is sent to the vault (Frontier, decoy leg, encrypted zero) | keeper `0xa90b53dd…` | [`0x21f981bd023e603aed34affea3006ef95aee99675dff2411d6d4df607fb3b5b6`](https://sepolia.etherscan.io/tx/0x21f981bd023e603aed34affea3006ef95aee99675dff2411d6d4df607fb3b5b6) |
+| 13 | 16:05:00 to 16:07:12 | Waiting for delivery | (wait: 2 min 12 s) | |
+| 14 | 16:07:00 | An empty batch is canceled (Frontier, decoy leg, encrypted zero) | keeper `0x974b27af…` | [`0x85d5e3b3e8587c4b4504af0be0f0a346874f24f421aa3a19dd23e5e33b23742a`](https://sepolia.etherscan.io/tx/0x85d5e3b3e8587c4b4504af0be0f0a346874f24f421aa3a19dd23e5e33b23742a) |
+| 15 | 16:07:12 | Your vault shares arrive (RWA Lending, your chosen vault) | keeper `0xa90b53dd…` | [`0xe185f99792807f75af44fbe916eb7b7e02db7eb89c7e62156ec8a7979fac2297`](https://sepolia.etherscan.io/tx/0xe185f99792807f75af44fbe916eb7b7e02db7eb89c7e62156ec8a7979fac2297) |
+| 16 | 16:08:05 | Show your private amounts | no transaction |  |
+| 17 | 16:08:36 | Allow the router to move your vault shares | user | [`0x57da9d57c21322bce3c044ac8775d21ebd04e313fbf6ab7240dcebe93af1cb20`](https://sepolia.etherscan.io/tx/0x57da9d57c21322bce3c044ac8775d21ebd04e313fbf6ab7240dcebe93af1cb20) |
+| 18 | 16:08:48 | Allow the router to move your vault shares | user | [`0x693350c99f8772e03f4a3142a6299ae393b2ac083fc17dcae61246491adf0f9c`](https://sepolia.etherscan.io/tx/0x693350c99f8772e03f4a3142a6299ae393b2ac083fc17dcae61246491adf0f9c) |
+| 19 | 16:09:00 | Withdraw from the vault, privately | user | [`0xf01b83d171c5ec0081711419a84e911475b31ad6ca4baed90616b0a349f40dfc`](https://sepolia.etherscan.io/tx/0xf01b83d171c5ec0081711419a84e911475b31ad6ca4baed90616b0a349f40dfc) |
+| 20 | 16:09:00 to 17:03:00 | Waiting for the batch to close | (wait: 54 min 0 s) | |
+| 21 | 17:03:00 | The withdrawal group is sent to the vault (RWA Lending, your chosen vault) | keeper `0xa90b53dd…` | [`0xbf455c20f06d4a75042410b202497808b8a1df256adb68ecc5c82d8a86653059`](https://sepolia.etherscan.io/tx/0xbf455c20f06d4a75042410b202497808b8a1df256adb68ecc5c82d8a86653059) |
+| 22 | 17:03:00 to 17:05:00 | Waiting for the total to be decrypted and settled | (wait: 2 min 0 s) | |
+| 23 | 17:05:00 | The vault pays out the withdrawal group (RWA Lending, your chosen vault) | keeper `0x974b27af…` | [`0xf024c9a716f82a0dc720b990546e7fe9107f678f4714cbbf53749b8bc7dcd828`](https://sepolia.etherscan.io/tx/0xf024c9a716f82a0dc720b990546e7fe9107f678f4714cbbf53749b8bc7dcd828) |
+| 24 | 17:05:00 | The withdrawal group is sent to the vault (Frontier, decoy leg, encrypted zero) | keeper `0xa90b53dd…` | [`0xc550130d8617a76c710d274eb2da0a22710144ab7ba7abe3b8e3c90752c4422e`](https://sepolia.etherscan.io/tx/0xc550130d8617a76c710d274eb2da0a22710144ab7ba7abe3b8e3c90752c4422e) |
+| 25 | 17:05:00 to 17:07:12 | Waiting for delivery | (wait: 2 min 12 s) | |
+| 26 | 17:07:00 | An empty batch is canceled (Frontier, decoy leg, encrypted zero) | keeper `0x974b27af…` | [`0x7162b977f99aca0788586b44570d01b5f4c7a2113edc798add26a47cba3ecd7a`](https://sepolia.etherscan.io/tx/0x7162b977f99aca0788586b44570d01b5f4c7a2113edc798add26a47cba3ecd7a) |
+| 27 | 17:07:12 | Your dollars arrive in your private balance (RWA Lending, your chosen vault) | keeper `0xa90b53dd…` | [`0xdc18c77aafea224ead0eef7c8121f171be76ba36ffadfb5fb49e27abadce7b95`](https://sepolia.etherscan.io/tx/0xdc18c77aafea224ead0eef7c8121f171be76ba36ffadfb5fb49e27abadce7b95) |
+| 28 | 17:08:01 | Show your private amounts | no transaction |  |
+| 29 | 17:08:24 | Move dollars back to your public balance | user | [`0x3179ff2851e874fcf0cfad1a14733002814b166dc987618eac593eb91dfeade2`](https://sepolia.etherscan.io/tx/0x3179ff2851e874fcf0cfad1a14733002814b166dc987618eac593eb91dfeade2) |
+| 30 | 17:08:36 | Dollars are back in your public balance | user | [`0x65f4028b20c740cea0ed5dab24e17ae359e161d73d78011e9635450fc42e2c3f`](https://sepolia.etherscan.io/tx/0x65f4028b20c740cea0ed5dab24e17ae359e161d73d78011e9635450fc42e2c3f) |
+| 31 | 17:09:10 | Show your private amounts | no transaction |  |
+
+Before the recorded run, a smoke deposit from Node (`scripts/smoke-deposit.ts`, 5 USDC into Frontier) used the same account:
+mint `0xdecd7eef23fec0f074fce0c850ee084e5f657d01c62d9cf759d1b5cd2164ea5e`, shield `0x4bf085fb502bc634b25ad29a786ec33cd5392e5db03dc01d3506e7c9f5edc9b7`,
+group join `0x53681112cf1395bf48fdee05f1a7d21932d6ff6b18451523f10815b72f4b95c1` (batches #2111). That is why the account still
+holds 5 cFrontier shares.
 
 ## Who can decrypt what (summary)
 
@@ -137,7 +185,8 @@ Two caveats a partner's security review should know, both verified in source and
 - On a quiet network the group decoy does not hide the chosen vault: a decoy batch that holds only encrypted zeros decrypts to a
   total of 0 and is **canceled**, which shows that the money went to the other vault. Our recorded run shows exactly this: the
   Frontier batch held only our encrypted zero and was canceled, while the RWA Lending batch had two participants (us with 10, and
-  one other address that joined that vault directly) and settled a public total of 11. An observer learns that we chose RWA
+  one other address, `0x86AE…dEdf`, that joined that vault directly) and settled a public total of 11. The same happened on the
+  withdrawal: Frontier redeem batch canceled, RWA Lending redeem batch total 11 from the same two addresses. An observer learns that we chose RWA
   Lending, but not how the 11 splits between the two depositors. With real traffic both batches carry other users' deposits.
   This is the protocol's documented "lone depositor" limit, extended to the decoy legs.
 

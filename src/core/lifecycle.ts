@@ -65,3 +65,22 @@ export async function findBatchEvents(
     quits: await Promise.all(quit.map(async (l) => ({ ...(await chainTx(client, l.transactionHash, l.blockNumber)), account: l.args.account!, amountHandle: l.args.amount! }))),
   };
 }
+
+/** Every account that joined a batch (from its public Joined events). */
+export async function batchParticipants(client: PublicClient, batcher: Address, batchId: bigint, fromBlock: bigint): Promise<Address[]> {
+  const logs = await client.getLogs({
+    address: batcher,
+    event: parseAbiItem("event Joined(uint256 indexed batchId, address indexed account, bytes32 amount)"),
+    args: { batchId },
+    fromBlock,
+    toBlock: "latest",
+  });
+  return [...new Set(logs.map((l) => l.args.account!))];
+}
+
+export function participantsNote(participants: Address[], you: Address): string {
+  const others = participants.filter((p) => p.toLowerCase() !== you.toLowerCase());
+  return others.length === 0
+    ? "Participants in this batch (public Joined events): only you. The decrypted total is therefore your own leg."
+    : `Participants in this batch (public Joined events): you and ${others.length} other address${others.length > 1 ? "es" : ""} (${others.map((o) => `${o.slice(0, 6)}…${o.slice(-4)}`).join(", ")}). The total is public; how it splits between participants is not.`;
+}

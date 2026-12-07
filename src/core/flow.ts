@@ -4,7 +4,7 @@ import type { BatchRef, VaultClient } from "@zama-fhe/sdk/vaults";
 import { CUSDC, USDC, USDC_GROUP, VAULT_INFO, VAULT_ROUTER, vaultByBatcher, type VaultId } from "./addresses";
 import { annotateTx, labelOf, type Annotation } from "./annotate";
 import { COPY, REDEEM_COPY } from "./copy";
-import { findBatchEvents } from "./lifecycle";
+import { batchParticipants, findBatchEvents, participantsNote } from "./lifecycle";
 import { stepId, type Recorder } from "./recorder";
 import { fmt } from "./format-amount";
 import type { BatchInfo, DecryptionEvent, HandleInfo, Phase, RunStep, StepKind, TxInfo } from "./runlog";
@@ -393,7 +393,10 @@ export class EarnFlow {
           await record("finalize", ev.finalized.hash, ev.finalized.from, ev.finalized.timestamp, {
             batches: [{ ...leg, state: "finalized", exchangeRate: ev.finalized.exchangeRate.toString(), cleartextTotal: total?.toString() }],
             decryptions: [{ who: "anyone", how: "public-decryption", what: [{ handle: "0x", label: `total of ${info.label} ${leg.direction} batch #${leg.batchId}` }], result: { total: total?.toString() ?? "?" }, at: ev.finalized.timestamp * 1000, note: "Fetched by the keeper from the relayer (public decryption with KMS signatures) and passed in the calldata of dispatchBatchCallback." }],
-            notes: [`Batch total (public): ${total === undefined ? "?" : fmt(total)}. Exchange rate: ${(Number(ev.finalized.exchangeRate) / 1e6).toFixed(6)} output units per input unit.`],
+            notes: [
+              `Batch total (public): ${total === undefined ? "?" : fmt(total)}. Exchange rate: ${(Number(ev.finalized.exchangeRate) / 1e6).toFixed(6)} output units per input unit.`,
+              participantsNote(await batchParticipants(this.d.publicClient, leg.batcher, BigInt(leg.batchId), fromBlock - 600n), this.d.account),
+            ],
           });
         }
         if (ev.canceled) {
@@ -402,6 +405,7 @@ export class EarnFlow {
           await record("cancel", ev.canceled.hash, ev.canceled.from, ev.canceled.timestamp, {
             batches: [{ ...leg, state: "canceled", cleartextTotal: total?.toString() }],
             decryptions: [{ who: "anyone", how: "public-decryption", what: [{ handle: "0x", label: `total of ${info.label} ${leg.direction} batch #${leg.batchId}` }], result: { total: total?.toString() ?? "?" }, at: ev.canceled.timestamp * 1000, note: "Fetched by the keeper from the relayer and passed in the calldata of dispatchBatchCallback. A total of 0 cancels the batch." }],
+            notes: [participantsNote(await batchParticipants(this.d.publicClient, leg.batcher, BigInt(leg.batchId), fromBlock - 600n), this.d.account)],
           });
         }
         for (const c of ev.claims) await record("claim", c.hash, c.from, c.timestamp, { batches: [{ ...leg, state: "finalized" }] });
