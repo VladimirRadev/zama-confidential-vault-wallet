@@ -5,7 +5,7 @@ const ROWS: [string, string, string][] = [
   ["Deposit total and leg amounts (encrypted inputs)", "transient only: cUSDC, router, batchers (input verification and FHE.allowTransient)", "Nobody. The real leg and the zero leg are indistinguishable ciphertexts."],
   ["Amounts moved user to router, router to each batcher", "the two parties and the token (by cUSDC)", "You, for your transfer. Contracts do not decrypt."],
   ["Your position in each batch (both legs)", "you and the batcher (by the batcher)", "You, by user decryption with the batcher named in the permit. Decrypt both legs together."],
-  ["Batch total", "the batcher only (allowThis); for the first join of a batch the same handle as the transferred amount", "No account before dispatch. At dispatch it is made publicly decryptable; the keeper puts the cleartext on chain."],
+  ["Batch total", "the batcher only (allowThis); for the first join of a batch the same handle as the transferred amount", "No account before dispatch (while cUSDC has no observers). At dispatch the token burns it and marks the burned amount, a new handle with the same value, publicly decryptable; the keeper puts the cleartext on chain."],
   ["Claimed shares or dollars, your share balance", "you, the batcher, the token", "You. The keeper that sent the claim gets no grant."],
 ];
 

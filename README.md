@@ -119,19 +119,19 @@ on the handle in the ACL ([Zama ACL docs](https://docs.zama.org/protocol/solidit
 | Your cUSDC balance | each transfer, wrap, claim of cUSDC | user and cUSDC (`allow`, `allowThis` by cUSDC) | The user, by user decryption, any time after the transaction reaches the KMS (in our run a request 11 s after the shield was refused, one 66 s after succeeded). |
 | Amount you shield | `wrap` | user and cUSDC | It is public anyway: the USDC transfer and the `Wrap` event show it. |
 | Deposit total (encrypted input) | the user's device, bound to cUSDC and the user | none persistent; transient to cUSDC through input verification | Nobody decrypts it; it is consumed in the transfer. |
-| Amount moved user to router | join | user, router, cUSDC (`allow`/`allowThis` by cUSDC) | The user. The router is a contract and never requests decryption. |
+| Amount moved user to router | cUSDC `_transfer` inside `confidentialTransferAndCall`, before the router callback | user, router, cUSDC (`allow`/`allowThis` by cUSDC); the net amount (sent minus refund) is only transient to the user | The user. The router is a contract and never requests decryption. |
 | Each leg amount (real or encrypted zero) | the user's device, bound to the router and the user | transient to the router (input verification), the batcher (router) and cUSDC (batcher); then the router-to-batcher transfer amount is persistent for router, batcher, cUSDC | No account. The real leg and the zero leg are indistinguishable ciphertexts. |
 | Your position in each batch (both legs) | join (`_join`), claim, quit, recover | user and the batcher (`allow`, `allowThis` by the batcher) | The user, by user decryption with the batcher named in the permit. Decrypt both legs together. |
 | Joined amount (in the `Joined` event) | join | user and the batcher; transient to the router | The user. |
-| Batch total | each join | the batcher only (`allowThis`). For the first join of a batch the total is the same handle as the transferred amount, so router and cUSDC hold it too. | No account until dispatch. At dispatch cUSDC burns it and calls `makePubliclyDecryptable`: from then on anyone can request it from the KMS. The keeper fetches it and puts the cleartext in the callback calldata, so it is public on chain. |
+| Batch total | each join, quit and recover | the batcher only (`allowThis`). For the first join of a batch the total is the same handle as the transferred amount, so router and cUSDC hold it too. | No account before dispatch (while cUSDC has no observers). At dispatch the input token burns it; the burned amount is a new handle with the same value, marked `makePubliclyDecryptable`, so from then on anyone can request it from the KMS. The keeper fetches it and puts the cleartext in the callback calldata, so it is public on chain. |
 | Amount to send at claim | claim | transient to the share token (by the batcher) | Nobody; it becomes the transfer below. |
-| Claimed shares (transfer amount) and your share balance | claim | user, batcher, share token | The user. The keeper who sent the claim gets no grant. |
+| Claimed shares (transfer amount) and your share balance | claim | user, batcher, share token | The user. The keeper who sent the claim gets no grant. If the payout rounds down to zero, the position keeps the deposit. |
 | Unshield amount | `unwrap` | burned amount: user and cUSDC, plus `makePubliclyDecryptable` | Anyone, by public decryption: unshield amounts are public by design. |
 
 Two caveats a partner's security review should know, both verified in source and on chain on 2026-12-07:
 
 - cUSDC is Zama's upgradeable `ConfidentialWrapper`. Its owner can add **observers** that receive wildcard user-decryption
-  delegation over every value cUSDC is allowed on (balances, transfer amounts, the per-leg amounts the router moves).
+  delegation over every value cUSDC is allowed on (balances, transfer amounts including the router-to-batcher amount of each leg, and a batch total when it is still the first join's handle).
   `observers()` returns an empty list on Sepolia cUSDC and on mainnet cUSDC (`0xe978F22157048E5DB8E5d07971376e86671672B2`).
 - On a quiet network the group decoy does not hide the chosen vault: the decoy batch holds only encrypted zeros, decrypts to a
   total of 0 and is **canceled**, while the chosen vault's batch total equals the user's amount. Our recorded run shows exactly

@@ -65,7 +65,7 @@ export const COPY: Record<StepKind, StepCopy> = {
     title: "Show your private amounts",
     userText: "Your device shows you your private amounts. Only you see them.",
     partnerText:
-      "User decryption: the SDK sends the handles, the signed permit and the transport public key to the relayer. The relayer forwards the request to the Zama KMS, which checks the ACL (the user and the contract must both be allowed on each handle) and returns the values re-encrypted under the transport key. The SDK decrypts them locally. The relayer and the KMS see ciphertexts only.",
+      "User decryption: the SDK sends the handles, the signed permit and the transport public key to the relayer. The relayer forwards the request to the Zama KMS, which checks the ACL (the user and the contract must both be allowed on each handle) and returns the values re-encrypted under the transport key. The SDK decrypts them locally. The relayer only sees ciphertexts; the KMS is a threshold system, so no single KMS party learns the cleartext.",
   },
   deposit: {
     title: "Deposit into the vault, privately",
@@ -78,13 +78,15 @@ export const COPY: Record<StepKind, StepCopy> = {
       { handle: "each leg amount (encrypted input)", grantee: "Vault router", by: "FHEVM executor verifyInput", why: "_verifyAllocation binds each leg to the user who encrypted it." },
       { handle: "each leg amount", grantee: "Deposit batcher of that leg", by: "Vault router", why: "_joinThroughBatcher: FHE.allowTransient(amount, batcher), then setOperator(batcher, now) on cUSDC so the batcher can pull it." },
       { handle: "each leg amount", grantee: "cUSDC", by: "Deposit batcher", why: "join(): FHE.allowTransient(amount, fromToken) so cUSDC accepts the handle in confidentialTransferFrom." },
+      { handle: "amount received by each batcher", grantee: "Deposit batcher of that leg", by: "cUSDC", why: "confidentialTransferFrom returns the transferred handle to its caller (FHE.allowTransient(transferred, msg.sender))." },
       { handle: "joined amount", grantee: "Vault router", by: "Deposit batcher", why: "join() returns the joined handle to its caller." },
+      { handle: "net amount of the transfer (sent minus refund)", grantee: "You (msg.sender)", by: "cUSDC", why: "confidentialTransferAndCall returns it with FHE.allowTransient only; you keep persistent rights on the sent amount and the refund." },
     ],
     whoCanDecrypt: [
       "You: your position in each batch (both legs, the zero included), the joined amounts, your new cUSDC balance and the amount you sent. Decrypt both legs together, so the relayer cannot tell which vault you care about.",
-      "Each batch total is allowed only to contracts: its batcher (FHE.allowThis), and when a join is the first of its batch the total is the same handle as the transferred amount, so the router and cUSDC hold it too. No account is allowed on it, so nobody can user-decrypt it before dispatch makes it public.",
-      "The router, the batchers and cUSDC hold persistent grants so they can compute on the values later. Contracts do not decrypt; the only decryption a contract triggers here is the batch total at dispatch.",
-      "The keeper and Zama gain no access.",
+      "Each batch total is allowed only to contracts: its batcher (FHE.allowThis), and when a join is the first of its batch the total is the same handle as the transferred amount, so the router and cUSDC hold it too. No account is allowed on it. While cUSDC has no observers (none on 2026-12-07), nobody can user-decrypt it before dispatch.",
+      "The router, the batchers and cUSDC hold persistent grants because every ERC-7984 transfer allows both parties and the token (_update). Only the batcher uses its grants later. Contracts do not request decryption; the only decryption triggered here is the batch total, at dispatch.",
+      "The keeper gains no access. cUSDC's owner could add observers with wildcard decryption rights over values cUSDC is allowed on; observers() is empty today.",
     ],
   },
   wait: {
@@ -97,10 +99,10 @@ export const COPY: Record<StepKind, StepCopy> = {
     title: "The group is sent to the vault",
     userText: "The group's total is being converted. Only the total of the group becomes visible, never your part of it.",
     partnerText:
-      "The protocol's operator service (the keeper; the call is permissionless) calls dispatchBatch() on the batcher, batched with other batchers' calls in one Multicall3 transaction. The batcher hands the encrypted batch total to cUSDC.unwrap(batcher, batcher, total), which burns it and calls FHE.makePubliclyDecryptable on the burned amount. The next batch opens in the same transaction.",
+      "The protocol's operator service (the keeper; the call is permissionless) calls dispatchBatch() on the batcher, batched with other batchers' calls in one Multicall3 transaction. The batcher passes the encrypted batch total to unwrap(batcher, batcher, total, emptyProof) on its input token, which burns it; the burned amount is a new handle with the same value, and the token calls FHE.makePubliclyDecryptable on it. The next batch opens in the same transaction.",
     transient: [{ handle: "batch total", grantee: "the batcher's input token (cUSDC for a deposit, cShare for a withdrawal)", by: "Batcher", why: "dispatchBatch: FHE.allowTransient(amountToUnwrap, fromToken) so the wrapper can burn it." }],
     whoCanDecrypt: [
-      "Anyone can now request the public decryption of the batch total through the relayer and the KMS (it was marked with FHE.makePubliclyDecryptable).",
+      "Anyone can now request the public decryption of the burned amount, a new handle equal to the batch total, through the relayer and the KMS (the token marked it with FHE.makePubliclyDecryptable).",
       "Individual positions stay encrypted: only each depositor can decrypt their own.",
     ],
   },
@@ -122,7 +124,7 @@ export const COPY: Record<StepKind, StepCopy> = {
     title: "Your vault shares arrive",
     userText: "Your share of the vault is now in your private balance. The keeper delivered it for you, at no cost to you.",
     partnerText:
-      "claim(batchId, user) is permissionless and always pays the account named, so the keeper delivers it. The batcher computes deposit x rate / 10^6 on the encrypted position and sends that many confidential shares to the user with toToken.confidentialTransfer. The position is reset to an encrypted zero.",
+      "claim(batchId, user) is permissionless and always pays the account named, so the keeper delivers it. The batcher computes deposit x rate / 10^6 on the encrypted position and sends that many confidential shares to the user with toToken.confidentialTransfer. If the transfer is non-zero the position is reset to an encrypted zero; if the payout rounded down to zero, the position keeps the deposit.",
     transient: [{ handle: "amount to send", grantee: "the batcher's output token (cShare for a deposit, cUSDC for a withdrawal)", by: "Batcher", why: "_claim: FHE.allowTransient(amountToSend, toToken) before confidentialTransfer." }],
     whoCanDecrypt: [
       "You: your new confidential share balance, the claimed amount and your reset position.",
@@ -158,10 +160,13 @@ export const COPY: Record<StepKind, StepCopy> = {
       { handle: "each leg amount (encrypted input)", grantee: "Vault router", by: "FHEVM executor verifyInput", why: "_verifyAllocation binds the leg to the user." },
       { handle: "each leg amount", grantee: "share token of that leg", by: "Vault router", why: "join(): FHE.allowTransient(amount, token) before confidentialTransferFrom(user, router, amount)." },
       { handle: "each leg amount", grantee: "Redeem batcher of that leg", by: "Vault router", why: "_joinThroughBatcher: FHE.allowTransient(amount, batcher)." },
+      { handle: "each leg amount", grantee: "share token of that leg", by: "Redeem batcher", why: "join(): FHE.allowTransient(amount, fromToken) before pulling it from the router." },
+      { handle: "amount received by each batcher", grantee: "Redeem batcher of that leg", by: "share token", why: "confidentialTransferFrom returns the transferred handle to its caller (inferred: cShare source unpublished; standard ERC-7984 behaviour)." },
+      { handle: "joined amount", grantee: "Vault router", by: "Redeem batcher", why: "join() returns the joined handle to its caller." },
     ],
     whoCanDecrypt: [
       "You: your position in each redeem batch (both legs), the joined amounts and your share balances.",
-      "Each redeem batch total is allowed only to its batcher until dispatch makes it public.",
+      "Each redeem batch total is allowed to its batcher; after the first join of a batch it is also the router-to-batcher transfer handle, so the router and the share token hold it too. No account is allowed on it before dispatch.",
     ],
   },
   "unshield-request": {
@@ -192,13 +197,13 @@ export const REDEEM_COPY: Partial<Record<StepKind, Partial<StepCopy>>> = {
     title: "The vault pays out the withdrawal group",
     userText: "The vault paid out the group at one price for everyone. Your dollars are ready.",
     partnerText:
-      "The keeper submitted the public decryption of the share total with its KMS proof (dispatchBatchCallback). The redeem batcher redeems the shares from the ERC-4626 vault, wraps the USDC it receives into cUSDC and freezes the exchange rate (USDC per share, 6 decimals).",
+      "The keeper submitted the public decryption of the share total with its KMS proof (dispatchBatchCallback). The redeem batcher redeems the shares from the ERC-4626 vault, wraps the USDC it receives into cUSDC and freezes the exchange rate (cUSDC units per share unit, scaled by 10^6).",
   },
   claim: {
     title: "Your dollars arrive in your private balance",
     userText: "Your dollars are back in your private balance. The keeper delivered them for you, at no cost to you.",
     partnerText:
-      "claim(batchId, user) on the redeem batcher computes position x rate / 10^6 on the encrypted position and sends that much cUSDC to the user with confidentialTransfer. Only the user can decrypt the amount.",
+      "claim(batchId, user) on the redeem batcher computes position x rate / 10^6 on the encrypted position and sends that much cUSDC to the user with confidentialTransfer. Among accounts, only the user can decrypt the amount (and cUSDC observers, of which there are none today).",
     whoCanDecrypt: ["You: your new cUSDC balance, the claimed amount and your reset position.", "The keeper who sent the claim gains no access."],
   },
 };
