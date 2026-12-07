@@ -2,6 +2,7 @@
 
 - **Hosted app (live + demo replay):** _HOSTED_URL_ (demo replay: _HOSTED_URL_/#/demo)
 - **Video walkthrough (6 to 8 min):** _VIDEO_URL_
+  The narration in the video is Vladimir's AI avatar (his own face and voice model).
 
 Larkspur Wallet is a **fictional** self-custodial wallet. This repository is its "Earn" screen: a user moves USDC into a private
 balance, deposits it into a yield vault through Zama's Confidential Vault protocol, follows the hourly batch until the vault

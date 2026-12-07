@@ -1,5 +1,5 @@
 # Builds the static app and publishes it to GitHub Pages.
-# The build uses a relative base ("./"), so it works under https://<user>.github.io/<repo>/ as is.
+# The build sets VITE_BASE to /<repo-name>/ for https://<user>.github.io/<repo-name>/.
 # Pages cannot send COOP/COEP headers: the live mode runs FHE single-threaded there; the demo needs no FHE.
 name: Deploy to GitHub Pages
 
@@ -32,6 +32,9 @@ jobs:
       - run: pnpm install --frozen-lockfile
       - run: pnpm lint
       - run: pnpm build
+        env:
+          # Absolute base for https://<user>.github.io/<repo>/ (the default "./" also works there).
+          VITE_BASE: /${{ github.event.repository.name }}/
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:
