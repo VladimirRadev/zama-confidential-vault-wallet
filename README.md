@@ -134,10 +134,12 @@ Two caveats a partner's security review should know, both verified in source and
 - cUSDC is Zama's upgradeable `ConfidentialWrapper`. Its owner can add **observers** that receive wildcard user-decryption
   delegation over every value cUSDC is allowed on (balances, transfer amounts including the router-to-batcher amount of each leg, and a batch total when it is still the first join's handle).
   `observers()` returns an empty list on Sepolia cUSDC and on mainnet cUSDC (`0xe978F22157048E5DB8E5d07971376e86671672B2`).
-- On a quiet network the group decoy does not hide the chosen vault: the decoy batch holds only encrypted zeros, decrypts to a
-  total of 0 and is **canceled**, while the chosen vault's batch total equals the user's amount. Our recorded run shows exactly
-  this. With real traffic both batches carry other users' deposits. This is the protocol's documented "lone depositor" limit,
-  extended to the decoy legs.
+- On a quiet network the group decoy does not hide the chosen vault: a decoy batch that holds only encrypted zeros decrypts to a
+  total of 0 and is **canceled**, which shows that the money went to the other vault. Our recorded run shows exactly this: the
+  Frontier batch held only our encrypted zero and was canceled, while the RWA Lending batch had two participants (us with 10, and
+  one other address that joined that vault directly) and settled a public total of 11. An observer learns that we chose RWA
+  Lending, but not how the 11 splits between the two depositors. With real traffic both batches carry other users' deposits.
+  This is the protocol's documented "lone depositor" limit, extended to the decoy legs.
 
 Not verified: the source of the two cShare tokens (`0xc897…5965`, `0x44F5…1781`) is not published on Sourcify or Blockscout;
 their grants above are taken from the ACL events, which do not depend on the source. Whether the KMS accepts ERC-1271 (contract)

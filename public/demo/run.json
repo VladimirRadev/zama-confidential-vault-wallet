@@ -44,10 +44,12 @@
     "0x6e4e16009438B869D73991b415C2de103d7F1a66": "Frontier deposit batcher",
     "0xDA5bF86A820cC74BFFadA78Fe8009932ced50F5d": "Frontier redeem batcher",
     "0x44F5446cCE7A49553Ba1A0d115c9Bc5E69F21781": "cFrontier shares (confidential vault share token)",
-    "0xAbca19eaBB28E7Af4D4497916e3212E705Bbed59": "Frontier ERC-4626 vault"
+    "0xAbca19eaBB28E7Af4D4497916e3212E705Bbed59": "Frontier ERC-4626 vault",
+    "0xA90b53dD02b09eb978764AC136A6C59326BF78B7": "Keeper (protocol operator service)",
+    "0x974b27af6914F9A5976c777d840ff5F406F3f828": "Keeper (protocol operator service)"
   },
   "startedAt": 1796647756235,
-  "updatedAt": 1796648813255,
+  "updatedAt": 1796652547432,
   "steps": [
     {
       "id": "connect-mxd9op9l-1",
@@ -183,13 +185,13 @@
           "contract": "0x7c5BF43B851c1dff1a4feE8dB225b87f2C223639"
         },
         {
-          "handle": "0x34722f23f647a232c22e496658e3ed34b13551cd07ff0000000000aa36a70500",
-          "label": "You (wallet user): cUSDC balance after this transaction",
+          "handle": "0x292be8cc6e10de8b066f3f9b01b0c34c96dffad5e4ff0000000000aa36a70500",
+          "label": "cUSDC total supply after this transaction",
           "contract": "0x7c5BF43B851c1dff1a4feE8dB225b87f2C223639"
         },
         {
-          "handle": "0x292be8cc6e10de8b066f3f9b01b0c34c96dffad5e4ff0000000000aa36a70500",
-          "label": "cUSDC total supply after this transaction",
+          "handle": "0x34722f23f647a232c22e496658e3ed34b13551cd07ff0000000000aa36a70500",
+          "label": "You (wallet user): cUSDC balance after this transaction",
           "contract": "0x7c5BF43B851c1dff1a4feE8dB225b87f2C223639"
         }
       ],
@@ -395,26 +397,6 @@
           "contract": "0x7c5BF43B851c1dff1a4feE8dB225b87f2C223639"
         },
         {
-          "handle": "0x55f27ec930e2fdedfda6a5e1840dd8f2bdabd49c23ff0000000000aa36a70500",
-          "label": "You (wallet user): cUSDC balance after this transaction",
-          "contract": "0x7c5BF43B851c1dff1a4feE8dB225b87f2C223639"
-        },
-        {
-          "handle": "0xa25dcb1ccae2082dec3036fe02d1ede4db43094c7bff0000000000aa36a70500",
-          "label": "your position in RWA Lending deposit batcher batch #2112",
-          "contract": "0x64D3E697543C03AA37639d671A46F521C3b0e6Fe"
-        },
-        {
-          "handle": "0x2b03e9cf3851a7d6ea034a91f441a4f62f02e9028fff0000000000aa36a70500",
-          "label": "your position in Frontier deposit batcher batch #2112",
-          "contract": "0x6e4e16009438B869D73991b415C2de103d7F1a66"
-        },
-        {
-          "handle": "0x821810989e98d5faff509b03869e125dbbb135d608ff0000000000aa36a70500",
-          "label": "Vault router: cUSDC balance after this transaction",
-          "contract": "0x7c5BF43B851c1dff1a4feE8dB225b87f2C223639"
-        },
-        {
           "handle": "0x8064e729ee43f65cf2b9992aa6e64f6ecc0a894139ff0000000000aa36a70500",
           "label": "RWA Lending deposit batcher: cUSDC balance after this transaction",
           "contract": "0x7c5BF43B851c1dff1a4feE8dB225b87f2C223639"
@@ -423,6 +405,26 @@
           "handle": "0x82136ee8f1545bc4bf8152546b42ff19559836489eff0000000000aa36a70500",
           "label": "Frontier deposit batcher: cUSDC balance after this transaction",
           "contract": "0x7c5BF43B851c1dff1a4feE8dB225b87f2C223639"
+        },
+        {
+          "handle": "0xa25dcb1ccae2082dec3036fe02d1ede4db43094c7bff0000000000aa36a70500",
+          "label": "your position in RWA Lending deposit batcher batch #2112",
+          "contract": "0x64D3E697543C03AA37639d671A46F521C3b0e6Fe"
+        },
+        {
+          "handle": "0x821810989e98d5faff509b03869e125dbbb135d608ff0000000000aa36a70500",
+          "label": "Vault router: cUSDC balance after this transaction",
+          "contract": "0x7c5BF43B851c1dff1a4feE8dB225b87f2C223639"
+        },
+        {
+          "handle": "0x55f27ec930e2fdedfda6a5e1840dd8f2bdabd49c23ff0000000000aa36a70500",
+          "label": "You (wallet user): cUSDC balance after this transaction",
+          "contract": "0x7c5BF43B851c1dff1a4feE8dB225b87f2C223639"
+        },
+        {
+          "handle": "0x2b03e9cf3851a7d6ea034a91f441a4f62f02e9028fff0000000000aa36a70500",
+          "label": "your position in Frontier deposit batcher batch #2112",
+          "contract": "0x6e4e16009438B869D73991b415C2de103d7F1a66"
         },
         {
           "handle": "0xaef8a42b4ea3db85e8cd66af4bd290d048af7bfa27ff0000000000aa36a70500",
@@ -969,6 +971,1588 @@
       "notes": [
         "Chosen vault: RWA Lending. Amount: 10 cUSDC. Decoy leg: Frontier (encrypted zero).",
         "The SDK returned one batch per leg. The wallet stores all of them (needed to read, claim or cancel) in the user's own storage only."
+      ]
+    },
+    {
+      "id": "wait-mxdcc7tu-1",
+      "kind": "wait",
+      "phase": "deposit",
+      "title": "Waiting for the batch to close",
+      "userText": "Your deposit waited in this hour's group. You could cancel at any time during this wait.",
+      "partnerText": "The batch was pending from the join until the keeper dispatched it. Sepolia batchers pin a minimum batch age of 58 minutes per batch; batch #2112 opened when the previous one was dispatched, so a join waits between a few seconds and 58 minutes plus the keeper's delay.",
+      "actor": {
+        "role": "none",
+        "label": "Nobody: time passes"
+      },
+      "batches": [
+        {
+          "vaultId": "bitwise",
+          "batcher": "0x64D3E697543C03AA37639d671A46F521C3b0e6Fe",
+          "batchId": "2112",
+          "direction": "deposit",
+          "state": "pending",
+          "dispatchableAt": 1796652060
+        }
+      ],
+      "startedAt": 1796648808000,
+      "endedAt": 1796652180000,
+      "waitSeconds": 3372
+    },
+    {
+      "id": "dispatch-mxdcc7zf-2",
+      "kind": "dispatch",
+      "phase": "deposit",
+      "title": "The group is sent to the vault (RWA Lending, your chosen vault)",
+      "userText": "The group's total is being converted. Only the total of the group becomes visible, never your part of it.",
+      "partnerText": "The protocol's operator service (the keeper; the call is permissionless) calls dispatchBatch() on the batcher, batched with other batchers' calls in one Multicall3 transaction. The batcher passes the encrypted batch total to unwrap(batcher, batcher, total, emptyProof) on its input token, which burns it; the burned amount is a new handle with the same value, and the token calls FHE.makePubliclyDecryptable on it. The next batch opens in the same transaction.",
+      "whoCanDecrypt": [
+        "Anyone can now request the public decryption of the burned amount, a new handle equal to the batch total, through the relayer and the KMS (the token marked it with FHE.makePubliclyDecryptable).",
+        "Individual positions stay encrypted: only each depositor can decrypt their own."
+      ],
+      "startedAt": 1796652180000,
+      "endedAt": 1796652180000,
+      "actor": {
+        "address": "0xa90b53dd02b09eb978764ac136a6c59326bf78b7",
+        "role": "keeper",
+        "label": "Keeper (protocol operator service)"
+      },
+      "contract": {
+        "address": "0x64D3E697543C03AA37639d671A46F521C3b0e6Fe",
+        "name": "RWA Lending deposit batcher",
+        "fn": "dispatchBatch, one of 8 calls batched in Multicall3.aggregate3"
+      },
+      "tx": {
+        "hash": "0x20a12717f9bf9a7fd6a29348381e050caa42f7e49ed88e9b1c4b754912d5c86e",
+        "block": "12289121",
+        "timestamp": 1796652180,
+        "from": "0xA90b53dD02b09eb978764AC136A6C59326BF78B7",
+        "to": "0xcA11bde05977b3631167028862bE2a173976CA11",
+        "functionName": "aggregate3",
+        "gasUsed": "13347071",
+        "status": "success"
+      },
+      "handles": [
+        {
+          "handle": "0xfa95f14f4e2e84e306bfbb0ebdaa0db2830abb222aff0000000000aa36a70500",
+          "label": "amount cUSDC burned from RWA Lending deposit batcher; the same handle is also amount burned for unwrap, to be paid in public to RWA Lending deposit batcher",
+          "contract": "0x7c5BF43B851c1dff1a4feE8dB225b87f2C223639"
+        },
+        {
+          "handle": "0x9bf8d4d5f55a5d12e2ad953608c25c1c977e45e167ff0000000000aa36a70500",
+          "label": "RWA Lending deposit batcher: cUSDC balance after this transaction",
+          "contract": "0x7c5BF43B851c1dff1a4feE8dB225b87f2C223639"
+        }
+      ],
+      "grants": [
+        {
+          "handle": "0x9bf8d4d5f55a5d12e2ad953608c25c1c977e45e167ff0000000000aa36a70500",
+          "handleLabel": "RWA Lending deposit batcher: cUSDC balance after this transaction",
+          "grantee": "0x7c5BF43B851c1dff1a4feE8dB225b87f2C223639",
+          "grantedBy": "0x7c5BF43B851c1dff1a4feE8dB225b87f2C223639",
+          "call": "FHE.allowThis",
+          "persistent": true,
+          "source": "acl-event"
+        },
+        {
+          "handle": "0x9bf8d4d5f55a5d12e2ad953608c25c1c977e45e167ff0000000000aa36a70500",
+          "handleLabel": "RWA Lending deposit batcher: cUSDC balance after this transaction",
+          "grantee": "0x64D3E697543C03AA37639d671A46F521C3b0e6Fe",
+          "grantedBy": "0x7c5BF43B851c1dff1a4feE8dB225b87f2C223639",
+          "call": "FHE.allow",
+          "persistent": true,
+          "source": "acl-event"
+        },
+        {
+          "handle": "0xfa95f14f4e2e84e306bfbb0ebdaa0db2830abb222aff0000000000aa36a70500",
+          "handleLabel": "amount cUSDC burned from RWA Lending deposit batcher; the same handle is also amount burned for unwrap, to be paid in public to RWA Lending deposit batcher",
+          "grantee": "0x64D3E697543C03AA37639d671A46F521C3b0e6Fe",
+          "grantedBy": "0x7c5BF43B851c1dff1a4feE8dB225b87f2C223639",
+          "call": "FHE.allow",
+          "persistent": true,
+          "source": "acl-event"
+        },
+        {
+          "handle": "0xfa95f14f4e2e84e306bfbb0ebdaa0db2830abb222aff0000000000aa36a70500",
+          "handleLabel": "amount cUSDC burned from RWA Lending deposit batcher; the same handle is also amount burned for unwrap, to be paid in public to RWA Lending deposit batcher",
+          "grantee": "0x7c5BF43B851c1dff1a4feE8dB225b87f2C223639",
+          "grantedBy": "0x7c5BF43B851c1dff1a4feE8dB225b87f2C223639",
+          "call": "FHE.allowThis",
+          "persistent": true,
+          "source": "acl-event"
+        },
+        {
+          "handle": "0xfa95f14f4e2e84e306bfbb0ebdaa0db2830abb222aff0000000000aa36a70500",
+          "handleLabel": "amount cUSDC burned from RWA Lending deposit batcher; the same handle is also amount burned for unwrap, to be paid in public to RWA Lending deposit batcher",
+          "grantee": "0x0000000000000000000000000000000000000000",
+          "grantedBy": "0x7c5BF43B851c1dff1a4feE8dB225b87f2C223639",
+          "call": "FHE.makePubliclyDecryptable",
+          "persistent": true,
+          "source": "acl-event"
+        },
+        {
+          "handle": "0x",
+          "handleLabel": "batch total",
+          "grantee": "0x0000000000000000000000000000000000000000",
+          "grantedBy": "0x0000000000000000000000000000000000000000",
+          "call": "FHE.allowTransient",
+          "persistent": false,
+          "source": "contract-source",
+          "granteeText": "the batcher's input token (cUSDC for a deposit, cShare for a withdrawal)",
+          "byText": "Batcher",
+          "why": "dispatchBatch: FHE.allowTransient(amountToUnwrap, fromToken) so the wrapper can burn it."
+        }
+      ],
+      "batches": [
+        {
+          "vaultId": "bitwise",
+          "batcher": "0x64D3E697543C03AA37639d671A46F521C3b0e6Fe",
+          "batchId": "2112",
+          "direction": "deposit",
+          "state": "dispatched",
+          "dispatchableAt": 1796652060
+        }
+      ]
+    },
+    {
+      "id": "wait-mxdceskd-3",
+      "kind": "wait",
+      "phase": "deposit",
+      "title": "Waiting for the total to be decrypted and settled",
+      "userText": "The group's total was being decrypted and sent to the vault.",
+      "partnerText": "Between dispatch and settlement the KMS produces the public decryption of the batch total, then the keeper submits it with its proof. Nobody can quit or claim in this state.",
+      "actor": {
+        "role": "none",
+        "label": "Nobody: time passes"
+      },
+      "batches": [
+        {
+          "vaultId": "bitwise",
+          "batcher": "0x64D3E697543C03AA37639d671A46F521C3b0e6Fe",
+          "batchId": "2112",
+          "direction": "deposit",
+          "state": "pending",
+          "dispatchableAt": 1796652060
+        }
+      ],
+      "startedAt": 1796652180000,
+      "endedAt": 1796652300000,
+      "waitSeconds": 120
+    },
+    {
+      "id": "finalize-mxdceslb-4",
+      "kind": "finalize",
+      "phase": "deposit",
+      "title": "The vault takes the group's deposit (RWA Lending, your chosen vault)",
+      "userText": "The vault accepted the group's deposit at one price for everyone. Your share is ready.",
+      "partnerText": "The keeper fetched the public decryption of the batch total (cleartext and KMS signatures) from the relayer and called dispatchBatchCallback(batchId, cleartext, proof). The batcher verifies the KMS proof through cUSDC.finalizeUnwrap, deposits the USDC into the ERC-4626 vault, wraps the received shares into the confidential share token, and freezes the exchange rate (6 decimals).",
+      "whoCanDecrypt": [
+        "The batch total is public in this transaction's calldata. The exchange rate is public. Positions stay encrypted."
+      ],
+      "startedAt": 1796652300000,
+      "endedAt": 1796652300000,
+      "actor": {
+        "address": "0x974b27af6914f9a5976c777d840ff5f406f3f828",
+        "role": "keeper",
+        "label": "Keeper (protocol operator service)"
+      },
+      "contract": {
+        "address": "0x64D3E697543C03AA37639d671A46F521C3b0e6Fe",
+        "name": "RWA Lending deposit batcher",
+        "fn": "dispatchBatchCallback, one of 8 calls batched in Multicall3.aggregate3"
+      },
+      "tx": {
+        "hash": "0xbbefbdd6b9d44a26cfb3c79180004859d025eb70feaba99924e4abbb3e0ef674",
+        "block": "12289131",
+        "timestamp": 1796652300,
+        "from": "0x974b27af6914F9A5976c777d840ff5F406F3f828",
+        "to": "0xcA11bde05977b3631167028862bE2a173976CA11",
+        "functionName": "aggregate3",
+        "gasUsed": "9606719",
+        "status": "success"
+      },
+      "handles": [
+        {
+          "handle": "0xb1e88ea43570028e762e0625cf1e8b2f7a40f06a3aff0000000000aa36a70500",
+          "label": "amount cRWA Lending shares minted to RWA Lending deposit batcher",
+          "contract": "0xc8971a7ff76A16bB052F118d982985aF23325965"
+        },
+        {
+          "handle": "0xcdf9ce5fb47026e17acf839ecebff93cb1e26d4630ff0000000000aa36a70500",
+          "label": "RWA Lending deposit batcher: cRWA Lending shares balance after this transaction",
+          "contract": "0xc8971a7ff76A16bB052F118d982985aF23325965"
+        }
+      ],
+      "grants": [
+        {
+          "handle": "0xcdf9ce5fb47026e17acf839ecebff93cb1e26d4630ff0000000000aa36a70500",
+          "handleLabel": "RWA Lending deposit batcher: cRWA Lending shares balance after this transaction",
+          "grantee": "0xc8971a7ff76A16bB052F118d982985aF23325965",
+          "grantedBy": "0xc8971a7ff76A16bB052F118d982985aF23325965",
+          "call": "FHE.allowThis",
+          "persistent": true,
+          "source": "acl-event"
+        },
+        {
+          "handle": "0xcdf9ce5fb47026e17acf839ecebff93cb1e26d4630ff0000000000aa36a70500",
+          "handleLabel": "RWA Lending deposit batcher: cRWA Lending shares balance after this transaction",
+          "grantee": "0x64D3E697543C03AA37639d671A46F521C3b0e6Fe",
+          "grantedBy": "0xc8971a7ff76A16bB052F118d982985aF23325965",
+          "call": "FHE.allow",
+          "persistent": true,
+          "source": "acl-event"
+        },
+        {
+          "handle": "0xb1e88ea43570028e762e0625cf1e8b2f7a40f06a3aff0000000000aa36a70500",
+          "handleLabel": "amount cRWA Lending shares minted to RWA Lending deposit batcher",
+          "grantee": "0x64D3E697543C03AA37639d671A46F521C3b0e6Fe",
+          "grantedBy": "0xc8971a7ff76A16bB052F118d982985aF23325965",
+          "call": "FHE.allow",
+          "persistent": true,
+          "source": "acl-event"
+        },
+        {
+          "handle": "0xb1e88ea43570028e762e0625cf1e8b2f7a40f06a3aff0000000000aa36a70500",
+          "handleLabel": "amount cRWA Lending shares minted to RWA Lending deposit batcher",
+          "grantee": "0xc8971a7ff76A16bB052F118d982985aF23325965",
+          "grantedBy": "0xc8971a7ff76A16bB052F118d982985aF23325965",
+          "call": "FHE.allowThis",
+          "persistent": true,
+          "source": "acl-event"
+        }
+      ],
+      "batches": [
+        {
+          "vaultId": "bitwise",
+          "batcher": "0x64D3E697543C03AA37639d671A46F521C3b0e6Fe",
+          "batchId": "2112",
+          "direction": "deposit",
+          "state": "finalized",
+          "dispatchableAt": 1796652060,
+          "exchangeRate": "1000000",
+          "cleartextTotal": "11000000"
+        }
+      ],
+      "decryptions": [
+        {
+          "who": "anyone",
+          "how": "public-decryption",
+          "what": [
+            {
+              "handle": "0x",
+              "label": "total of RWA Lending deposit batch #2112"
+            }
+          ],
+          "result": {
+            "total": "11000000"
+          },
+          "at": 1796652300000,
+          "note": "Fetched by the keeper from the relayer (public decryption with KMS signatures) and passed in the calldata of dispatchBatchCallback."
+        }
+      ],
+      "notes": [
+        "Batch total (public): 11. Exchange rate: 1.000000 output units per input unit."
+      ]
+    },
+    {
+      "id": "dispatch-mxdcesul-5",
+      "kind": "dispatch",
+      "phase": "deposit",
+      "title": "The group is sent to the vault (Frontier, decoy leg, encrypted zero)",
+      "userText": "The group's total is being converted. Only the total of the group becomes visible, never your part of it.",
+      "partnerText": "The protocol's operator service (the keeper; the call is permissionless) calls dispatchBatch() on the batcher, batched with other batchers' calls in one Multicall3 transaction. The batcher passes the encrypted batch total to unwrap(batcher, batcher, total, emptyProof) on its input token, which burns it; the burned amount is a new handle with the same value, and the token calls FHE.makePubliclyDecryptable on it. The next batch opens in the same transaction.",
+      "whoCanDecrypt": [
+        "Anyone can now request the public decryption of the burned amount, a new handle equal to the batch total, through the relayer and the KMS (the token marked it with FHE.makePubliclyDecryptable).",
+        "Individual positions stay encrypted: only each depositor can decrypt their own."
+      ],
+      "startedAt": 1796652300000,
+      "endedAt": 1796652300000,
+      "actor": {
+        "address": "0xa90b53dd02b09eb978764ac136a6c59326bf78b7",
+        "role": "keeper",
+        "label": "Keeper (protocol operator service)"
+      },
+      "contract": {
+        "address": "0x6e4e16009438B869D73991b415C2de103d7F1a66",
+        "name": "Frontier deposit batcher",
+        "fn": "dispatchBatch, one of 8 calls batched in Multicall3.aggregate3"
+      },
+      "tx": {
+        "hash": "0x21f981bd023e603aed34affea3006ef95aee99675dff2411d6d4df607fb3b5b6",
+        "block": "12289131",
+        "timestamp": 1796652300,
+        "from": "0xA90b53dD02b09eb978764AC136A6C59326BF78B7",
+        "to": "0xcA11bde05977b3631167028862bE2a173976CA11",
+        "functionName": "aggregate3",
+        "gasUsed": "13850062",
+        "status": "success"
+      },
+      "handles": [
+        {
+          "handle": "0x2920a4c00435289db8a0ec2f69556a0079ae9b4a10ff0000000000aa36a70500",
+          "label": "amount cUSDC burned from Frontier deposit batcher; the same handle is also amount burned for unwrap, to be paid in public to Frontier deposit batcher",
+          "contract": "0x7c5BF43B851c1dff1a4feE8dB225b87f2C223639"
+        },
+        {
+          "handle": "0x6c40a40a3cd5d5692b79da58cfe9d306a01d88ab2cff0000000000aa36a70500",
+          "label": "Frontier deposit batcher: cUSDC balance after this transaction",
+          "contract": "0x7c5BF43B851c1dff1a4feE8dB225b87f2C223639"
+        }
+      ],
+      "grants": [
+        {
+          "handle": "0x6c40a40a3cd5d5692b79da58cfe9d306a01d88ab2cff0000000000aa36a70500",
+          "handleLabel": "Frontier deposit batcher: cUSDC balance after this transaction",
+          "grantee": "0x7c5BF43B851c1dff1a4feE8dB225b87f2C223639",
+          "grantedBy": "0x7c5BF43B851c1dff1a4feE8dB225b87f2C223639",
+          "call": "FHE.allowThis",
+          "persistent": true,
+          "source": "acl-event"
+        },
+        {
+          "handle": "0x6c40a40a3cd5d5692b79da58cfe9d306a01d88ab2cff0000000000aa36a70500",
+          "handleLabel": "Frontier deposit batcher: cUSDC balance after this transaction",
+          "grantee": "0x6e4e16009438B869D73991b415C2de103d7F1a66",
+          "grantedBy": "0x7c5BF43B851c1dff1a4feE8dB225b87f2C223639",
+          "call": "FHE.allow",
+          "persistent": true,
+          "source": "acl-event"
+        },
+        {
+          "handle": "0x2920a4c00435289db8a0ec2f69556a0079ae9b4a10ff0000000000aa36a70500",
+          "handleLabel": "amount cUSDC burned from Frontier deposit batcher; the same handle is also amount burned for unwrap, to be paid in public to Frontier deposit batcher",
+          "grantee": "0x6e4e16009438B869D73991b415C2de103d7F1a66",
+          "grantedBy": "0x7c5BF43B851c1dff1a4feE8dB225b87f2C223639",
+          "call": "FHE.allow",
+          "persistent": true,
+          "source": "acl-event"
+        },
+        {
+          "handle": "0x2920a4c00435289db8a0ec2f69556a0079ae9b4a10ff0000000000aa36a70500",
+          "handleLabel": "amount cUSDC burned from Frontier deposit batcher; the same handle is also amount burned for unwrap, to be paid in public to Frontier deposit batcher",
+          "grantee": "0x7c5BF43B851c1dff1a4feE8dB225b87f2C223639",
+          "grantedBy": "0x7c5BF43B851c1dff1a4feE8dB225b87f2C223639",
+          "call": "FHE.allowThis",
+          "persistent": true,
+          "source": "acl-event"
+        },
+        {
+          "handle": "0x2920a4c00435289db8a0ec2f69556a0079ae9b4a10ff0000000000aa36a70500",
+          "handleLabel": "amount cUSDC burned from Frontier deposit batcher; the same handle is also amount burned for unwrap, to be paid in public to Frontier deposit batcher",
+          "grantee": "0x0000000000000000000000000000000000000000",
+          "grantedBy": "0x7c5BF43B851c1dff1a4feE8dB225b87f2C223639",
+          "call": "FHE.makePubliclyDecryptable",
+          "persistent": true,
+          "source": "acl-event"
+        },
+        {
+          "handle": "0x",
+          "handleLabel": "batch total",
+          "grantee": "0x0000000000000000000000000000000000000000",
+          "grantedBy": "0x0000000000000000000000000000000000000000",
+          "call": "FHE.allowTransient",
+          "persistent": false,
+          "source": "contract-source",
+          "granteeText": "the batcher's input token (cUSDC for a deposit, cShare for a withdrawal)",
+          "byText": "Batcher",
+          "why": "dispatchBatch: FHE.allowTransient(amountToUnwrap, fromToken) so the wrapper can burn it."
+        }
+      ],
+      "batches": [
+        {
+          "vaultId": "gauntlet",
+          "batcher": "0x6e4e16009438B869D73991b415C2de103d7F1a66",
+          "batchId": "2112",
+          "direction": "deposit",
+          "state": "dispatched",
+          "dispatchableAt": 1796652180
+        }
+      ]
+    },
+    {
+      "id": "wait-mxdchd0i-6",
+      "kind": "wait",
+      "phase": "deposit",
+      "title": "Waiting for delivery",
+      "userText": "Your share was ready; the wallet waited for the free delivery.",
+      "partnerText": "Finalized batches are claimable by anyone for the account. The keeper delivers claims shortly after settlement; the wallet offers 'claim now' as a fallback.",
+      "actor": {
+        "role": "none",
+        "label": "Nobody: time passes"
+      },
+      "batches": [
+        {
+          "vaultId": "bitwise",
+          "batcher": "0x64D3E697543C03AA37639d671A46F521C3b0e6Fe",
+          "batchId": "2112",
+          "direction": "deposit",
+          "state": "pending",
+          "dispatchableAt": 1796652060
+        }
+      ],
+      "startedAt": 1796652300000,
+      "endedAt": 1796652432000,
+      "waitSeconds": 132
+    },
+    {
+      "id": "cancel-mxdchdei-8",
+      "kind": "cancel",
+      "phase": "deposit",
+      "title": "An empty batch is canceled (Frontier, decoy leg, encrypted zero)",
+      "userText": "This part of your deposit held nothing, so there was nothing to send to that vault.",
+      "partnerText": "The batch total decrypted to 0, so dispatchBatchCallback canceled the batch (BatcherConfidential cancels an empty aggregate). This is the decoy leg's batch: it held only encrypted zeros.",
+      "whoCanDecrypt": [
+        "The total (0) is public. On a busy network the decoy batch would hold other users' deposits and would not cancel."
+      ],
+      "startedAt": 1796652420000,
+      "endedAt": 1796652420000,
+      "actor": {
+        "address": "0x974b27af6914f9a5976c777d840ff5f406f3f828",
+        "role": "keeper",
+        "label": "Keeper (protocol operator service)"
+      },
+      "contract": {
+        "address": "0x6e4e16009438B869D73991b415C2de103d7F1a66",
+        "name": "Frontier deposit batcher",
+        "fn": "dispatchBatchCallback, one of 8 calls batched in Multicall3.aggregate3"
+      },
+      "tx": {
+        "hash": "0x85d5e3b3e8587c4b4504af0be0f0a346874f24f421aa3a19dd23e5e33b23742a",
+        "block": "12289141",
+        "timestamp": 1796652420,
+        "from": "0x974b27af6914F9A5976c777d840ff5F406F3f828",
+        "to": "0xcA11bde05977b3631167028862bE2a173976CA11",
+        "functionName": "aggregate3",
+        "gasUsed": "9445376",
+        "status": "success"
+      },
+      "handles": [
+        {
+          "handle": "0x63f0eaf5820c1ec1dfe84d8f3319b1126c5a873c39ff0000000000aa36a70500",
+          "label": "amount cUSDC minted to Frontier deposit batcher; the same handle is also amount minted by the shield (public amount 0)",
+          "contract": "0x7c5BF43B851c1dff1a4feE8dB225b87f2C223639"
+        },
+        {
+          "handle": "0xc92d2268dbff885ed7f3342fcb756fcb23aec5d76dff0000000000aa36a70500",
+          "label": "Frontier deposit batcher: cUSDC balance after this transaction",
+          "contract": "0x7c5BF43B851c1dff1a4feE8dB225b87f2C223639"
+        }
+      ],
+      "grants": [
+        {
+          "handle": "0xc92d2268dbff885ed7f3342fcb756fcb23aec5d76dff0000000000aa36a70500",
+          "handleLabel": "Frontier deposit batcher: cUSDC balance after this transaction",
+          "grantee": "0x7c5BF43B851c1dff1a4feE8dB225b87f2C223639",
+          "grantedBy": "0x7c5BF43B851c1dff1a4feE8dB225b87f2C223639",
+          "call": "FHE.allowThis",
+          "persistent": true,
+          "source": "acl-event"
+        },
+        {
+          "handle": "0xc92d2268dbff885ed7f3342fcb756fcb23aec5d76dff0000000000aa36a70500",
+          "handleLabel": "Frontier deposit batcher: cUSDC balance after this transaction",
+          "grantee": "0x6e4e16009438B869D73991b415C2de103d7F1a66",
+          "grantedBy": "0x7c5BF43B851c1dff1a4feE8dB225b87f2C223639",
+          "call": "FHE.allow",
+          "persistent": true,
+          "source": "acl-event"
+        },
+        {
+          "handle": "0x63f0eaf5820c1ec1dfe84d8f3319b1126c5a873c39ff0000000000aa36a70500",
+          "handleLabel": "amount cUSDC minted to Frontier deposit batcher; the same handle is also amount minted by the shield (public amount 0)",
+          "grantee": "0x6e4e16009438B869D73991b415C2de103d7F1a66",
+          "grantedBy": "0x7c5BF43B851c1dff1a4feE8dB225b87f2C223639",
+          "call": "FHE.allow",
+          "persistent": true,
+          "source": "acl-event"
+        },
+        {
+          "handle": "0x63f0eaf5820c1ec1dfe84d8f3319b1126c5a873c39ff0000000000aa36a70500",
+          "handleLabel": "amount cUSDC minted to Frontier deposit batcher; the same handle is also amount minted by the shield (public amount 0)",
+          "grantee": "0x7c5BF43B851c1dff1a4feE8dB225b87f2C223639",
+          "grantedBy": "0x7c5BF43B851c1dff1a4feE8dB225b87f2C223639",
+          "call": "FHE.allowThis",
+          "persistent": true,
+          "source": "acl-event"
+        }
+      ],
+      "batches": [
+        {
+          "vaultId": "gauntlet",
+          "batcher": "0x6e4e16009438B869D73991b415C2de103d7F1a66",
+          "batchId": "2112",
+          "direction": "deposit",
+          "state": "canceled",
+          "dispatchableAt": 1796652180,
+          "cleartextTotal": "0"
+        }
+      ],
+      "decryptions": [
+        {
+          "who": "anyone",
+          "how": "public-decryption",
+          "what": [
+            {
+              "handle": "0x",
+              "label": "total of Frontier deposit batch #2112"
+            }
+          ],
+          "result": {
+            "total": "0"
+          },
+          "at": 1796652420000,
+          "note": "Fetched by the keeper from the relayer and passed in the calldata of dispatchBatchCallback. A total of 0 cancels the batch."
+        }
+      ]
+    },
+    {
+      "id": "claim-mxdchd6e-7",
+      "kind": "claim",
+      "phase": "deposit",
+      "title": "Your vault shares arrive (RWA Lending, your chosen vault)",
+      "userText": "Your share of the vault is now in your private balance. The keeper delivered it for you, at no cost to you.",
+      "partnerText": "claim(batchId, user) is permissionless and always pays the account named, so the keeper delivers it. The batcher computes deposit x rate / 10^6 on the encrypted position and sends that many confidential shares to the user with toToken.confidentialTransfer. If the transfer is non-zero the position is reset to an encrypted zero; if the payout rounded down to zero, the position keeps the deposit.",
+      "whoCanDecrypt": [
+        "You: your new confidential share balance, the claimed amount and your reset position.",
+        "The keeper who sent the claim gains no access to any of them."
+      ],
+      "startedAt": 1796652432000,
+      "endedAt": 1796652432000,
+      "actor": {
+        "address": "0xa90b53dd02b09eb978764ac136a6c59326bf78b7",
+        "role": "keeper",
+        "label": "Keeper (protocol operator service)"
+      },
+      "contract": {
+        "address": "0x64D3E697543C03AA37639d671A46F521C3b0e6Fe",
+        "name": "RWA Lending deposit batcher",
+        "fn": "claim, one of 2 calls batched in Multicall3.aggregate3"
+      },
+      "tx": {
+        "hash": "0xe185f99792807f75af44fbe916eb7b7e02db7eb89c7e62156ec8a7979fac2297",
+        "block": "12289142",
+        "timestamp": 1796652432,
+        "from": "0xA90b53dD02b09eb978764AC136A6C59326BF78B7",
+        "to": "0xcA11bde05977b3631167028862bE2a173976CA11",
+        "functionName": "aggregate3",
+        "gasUsed": "2881786",
+        "status": "success"
+      },
+      "handles": [
+        {
+          "handle": "0x19ae176e39300e69a54140c5551db0ff752ec5f128ff0000000000aa36a70500",
+          "label": "amount cRWA Lending shares moved from RWA Lending deposit batcher to You (wallet user); the same handle is also shares or assets paid by the claim of batch #2112 (Claimed event)",
+          "contract": "0xc8971a7ff76A16bB052F118d982985aF23325965"
+        },
+        {
+          "handle": "0xb110417b6b52ee3e82e66ba369a17d0078d4729306ff0000000000aa36a70500",
+          "label": "You (wallet user): cRWA Lending shares balance after this transaction",
+          "contract": "0xc8971a7ff76A16bB052F118d982985aF23325965"
+        },
+        {
+          "handle": "0x3a23892ae4a79a21e0700579e7b5ac4df311d029b4ff0000000000aa36a70500",
+          "label": "your position in RWA Lending deposit batcher batch #2112",
+          "contract": "0x64D3E697543C03AA37639d671A46F521C3b0e6Fe"
+        },
+        {
+          "handle": "0xf65faed87d816908b61346dd1f823657b1dfe6007bff0000000000aa36a70500",
+          "label": "RWA Lending deposit batcher: cRWA Lending shares balance after this transaction",
+          "contract": "0xc8971a7ff76A16bB052F118d982985aF23325965"
+        },
+        {
+          "handle": "0x9582b4c551b54982e1d536576c0ee4bcaf87b5dd1bff0000000000aa36a70500",
+          "label": "intermediate cRWA Lending shares balance of RWA Lending deposit batcher inside this transaction",
+          "contract": "0xc8971a7ff76A16bB052F118d982985aF23325965"
+        }
+      ],
+      "grants": [
+        {
+          "handle": "0x9582b4c551b54982e1d536576c0ee4bcaf87b5dd1bff0000000000aa36a70500",
+          "handleLabel": "intermediate cRWA Lending shares balance of RWA Lending deposit batcher inside this transaction",
+          "grantee": "0xc8971a7ff76A16bB052F118d982985aF23325965",
+          "grantedBy": "0xc8971a7ff76A16bB052F118d982985aF23325965",
+          "call": "FHE.allowThis",
+          "persistent": true,
+          "source": "acl-event"
+        },
+        {
+          "handle": "0x9582b4c551b54982e1d536576c0ee4bcaf87b5dd1bff0000000000aa36a70500",
+          "handleLabel": "intermediate cRWA Lending shares balance of RWA Lending deposit batcher inside this transaction",
+          "grantee": "0x64D3E697543C03AA37639d671A46F521C3b0e6Fe",
+          "grantedBy": "0xc8971a7ff76A16bB052F118d982985aF23325965",
+          "call": "FHE.allow",
+          "persistent": true,
+          "source": "acl-event"
+        },
+        {
+          "handle": "0xb110417b6b52ee3e82e66ba369a17d0078d4729306ff0000000000aa36a70500",
+          "handleLabel": "You (wallet user): cRWA Lending shares balance after this transaction",
+          "grantee": "0xc8971a7ff76A16bB052F118d982985aF23325965",
+          "grantedBy": "0xc8971a7ff76A16bB052F118d982985aF23325965",
+          "call": "FHE.allowThis",
+          "persistent": true,
+          "source": "acl-event"
+        },
+        {
+          "handle": "0xb110417b6b52ee3e82e66ba369a17d0078d4729306ff0000000000aa36a70500",
+          "handleLabel": "You (wallet user): cRWA Lending shares balance after this transaction",
+          "grantee": "0x0Ce41686BdC551F930BA1DDeB4637B1368849116",
+          "grantedBy": "0xc8971a7ff76A16bB052F118d982985aF23325965",
+          "call": "FHE.allow",
+          "persistent": true,
+          "source": "acl-event"
+        },
+        {
+          "handle": "0x19ae176e39300e69a54140c5551db0ff752ec5f128ff0000000000aa36a70500",
+          "handleLabel": "amount cRWA Lending shares moved from RWA Lending deposit batcher to You (wallet user); the same handle is also shares or assets paid by the claim of batch #2112 (Claimed event)",
+          "grantee": "0x64D3E697543C03AA37639d671A46F521C3b0e6Fe",
+          "grantedBy": "0xc8971a7ff76A16bB052F118d982985aF23325965",
+          "call": "FHE.allow",
+          "persistent": true,
+          "source": "acl-event"
+        },
+        {
+          "handle": "0x19ae176e39300e69a54140c5551db0ff752ec5f128ff0000000000aa36a70500",
+          "handleLabel": "amount cRWA Lending shares moved from RWA Lending deposit batcher to You (wallet user); the same handle is also shares or assets paid by the claim of batch #2112 (Claimed event)",
+          "grantee": "0x0Ce41686BdC551F930BA1DDeB4637B1368849116",
+          "grantedBy": "0xc8971a7ff76A16bB052F118d982985aF23325965",
+          "call": "FHE.allow",
+          "persistent": true,
+          "source": "acl-event"
+        },
+        {
+          "handle": "0x19ae176e39300e69a54140c5551db0ff752ec5f128ff0000000000aa36a70500",
+          "handleLabel": "amount cRWA Lending shares moved from RWA Lending deposit batcher to You (wallet user); the same handle is also shares or assets paid by the claim of batch #2112 (Claimed event)",
+          "grantee": "0xc8971a7ff76A16bB052F118d982985aF23325965",
+          "grantedBy": "0xc8971a7ff76A16bB052F118d982985aF23325965",
+          "call": "FHE.allowThis",
+          "persistent": true,
+          "source": "acl-event"
+        },
+        {
+          "handle": "0x3a23892ae4a79a21e0700579e7b5ac4df311d029b4ff0000000000aa36a70500",
+          "handleLabel": "your position in RWA Lending deposit batcher batch #2112",
+          "grantee": "0x64D3E697543C03AA37639d671A46F521C3b0e6Fe",
+          "grantedBy": "0x64D3E697543C03AA37639d671A46F521C3b0e6Fe",
+          "call": "FHE.allowThis",
+          "persistent": true,
+          "source": "acl-event"
+        },
+        {
+          "handle": "0x3a23892ae4a79a21e0700579e7b5ac4df311d029b4ff0000000000aa36a70500",
+          "handleLabel": "your position in RWA Lending deposit batcher batch #2112",
+          "grantee": "0x0Ce41686BdC551F930BA1DDeB4637B1368849116",
+          "grantedBy": "0x64D3E697543C03AA37639d671A46F521C3b0e6Fe",
+          "call": "FHE.allow",
+          "persistent": true,
+          "source": "acl-event"
+        },
+        {
+          "handle": "0xf65faed87d816908b61346dd1f823657b1dfe6007bff0000000000aa36a70500",
+          "handleLabel": "RWA Lending deposit batcher: cRWA Lending shares balance after this transaction",
+          "grantee": "0xc8971a7ff76A16bB052F118d982985aF23325965",
+          "grantedBy": "0xc8971a7ff76A16bB052F118d982985aF23325965",
+          "call": "FHE.allowThis",
+          "persistent": true,
+          "source": "acl-event"
+        },
+        {
+          "handle": "0xf65faed87d816908b61346dd1f823657b1dfe6007bff0000000000aa36a70500",
+          "handleLabel": "RWA Lending deposit batcher: cRWA Lending shares balance after this transaction",
+          "grantee": "0x64D3E697543C03AA37639d671A46F521C3b0e6Fe",
+          "grantedBy": "0xc8971a7ff76A16bB052F118d982985aF23325965",
+          "call": "FHE.allow",
+          "persistent": true,
+          "source": "acl-event"
+        },
+        {
+          "handle": "0x",
+          "handleLabel": "amount to send",
+          "grantee": "0x0000000000000000000000000000000000000000",
+          "grantedBy": "0x0000000000000000000000000000000000000000",
+          "call": "FHE.allowTransient",
+          "persistent": false,
+          "source": "contract-source",
+          "granteeText": "the batcher's output token (cShare for a deposit, cUSDC for a withdrawal)",
+          "byText": "Batcher",
+          "why": "_claim: FHE.allowTransient(amountToSend, toToken) before confidentialTransfer."
+        }
+      ],
+      "batches": [
+        {
+          "vaultId": "bitwise",
+          "batcher": "0x64D3E697543C03AA37639d671A46F521C3b0e6Fe",
+          "batchId": "2112",
+          "direction": "deposit",
+          "state": "finalized",
+          "dispatchableAt": 1796652060
+        }
+      ]
+    },
+    {
+      "id": "decrypt-mxdci1tr-9",
+      "kind": "decrypt",
+      "phase": "deposit",
+      "title": "Show your private amounts",
+      "userText": "Your device shows you your private amounts. Only you see them.",
+      "partnerText": "User decryption: the SDK sends the handles, the signed permit and the transport public key to the relayer. The relayer forwards the request to the Zama KMS, which checks the ACL (the user and the contract must both be allowed on each handle) and returns the values re-encrypted under the transport key. The SDK decrypts them locally. The relayer only sees ciphertexts; the KMS is a threshold system, so no single KMS party learns the cleartext.",
+      "whoCanDecrypt": [
+        "These values were allowed to you by FHE.allow in the transactions above, and to the contract named in the request. That pair is what the KMS checks.",
+        "Shown in clear here only because this is our own recorded run."
+      ],
+      "startedAt": 1796652480198,
+      "endedAt": 1796652485055,
+      "actor": {
+        "role": "relayer-kms",
+        "label": "You, through the relayer and the KMS (no transaction)"
+      },
+      "handles": [
+        {
+          "handle": "0x55f27ec930e2fdedfda6a5e1840dd8f2bdabd49c23ff0000000000aa36a70500",
+          "label": "your cUSDC balance",
+          "contract": "0x7c5BF43B851c1dff1a4feE8dB225b87f2C223639"
+        },
+        {
+          "handle": "0xb110417b6b52ee3e82e66ba369a17d0078d4729306ff0000000000aa36a70500",
+          "label": "your cRWA Lending share balance",
+          "contract": "0xc8971a7ff76A16bB052F118d982985aF23325965"
+        },
+        {
+          "handle": "0x70764850851c761775a281b64f62ccde3efa573315ff0000000000aa36a70500",
+          "label": "your cFrontier share balance",
+          "contract": "0x44F5446cCE7A49553Ba1A0d115c9Bc5E69F21781"
+        },
+        {
+          "handle": "0x3a23892ae4a79a21e0700579e7b5ac4df311d029b4ff0000000000aa36a70500",
+          "label": "your position in RWA Lending deposit batcher batch #2112",
+          "contract": "0x64D3E697543C03AA37639d671A46F521C3b0e6Fe"
+        },
+        {
+          "handle": "0x2b03e9cf3851a7d6ea034a91f441a4f62f02e9028fff0000000000aa36a70500",
+          "label": "your position in Frontier deposit batcher batch #2112",
+          "contract": "0x6e4e16009438B869D73991b415C2de103d7F1a66"
+        }
+      ],
+      "decryptions": [
+        {
+          "who": "0x0Ce41686BdC551F930BA1DDeB4637B1368849116",
+          "how": "user-decryption",
+          "what": [
+            {
+              "handle": "0x55f27ec930e2fdedfda6a5e1840dd8f2bdabd49c23ff0000000000aa36a70500",
+              "label": "your cUSDC balance",
+              "contract": "0x7c5BF43B851c1dff1a4feE8dB225b87f2C223639"
+            },
+            {
+              "handle": "0xb110417b6b52ee3e82e66ba369a17d0078d4729306ff0000000000aa36a70500",
+              "label": "your cRWA Lending share balance",
+              "contract": "0xc8971a7ff76A16bB052F118d982985aF23325965"
+            },
+            {
+              "handle": "0x70764850851c761775a281b64f62ccde3efa573315ff0000000000aa36a70500",
+              "label": "your cFrontier share balance",
+              "contract": "0x44F5446cCE7A49553Ba1A0d115c9Bc5E69F21781"
+            },
+            {
+              "handle": "0x3a23892ae4a79a21e0700579e7b5ac4df311d029b4ff0000000000aa36a70500",
+              "label": "your position in RWA Lending deposit batcher batch #2112",
+              "contract": "0x64D3E697543C03AA37639d671A46F521C3b0e6Fe"
+            },
+            {
+              "handle": "0x2b03e9cf3851a7d6ea034a91f441a4f62f02e9028fff0000000000aa36a70500",
+              "label": "your position in Frontier deposit batcher batch #2112",
+              "contract": "0x6e4e16009438B869D73991b415C2de103d7F1a66"
+            }
+          ],
+          "result": {
+            "0x55f27ec930e2fdedfda6a5e1840dd8f2bdabd49c23ff0000000000aa36a70500": "10000000",
+            "0xb110417b6b52ee3e82e66ba369a17d0078d4729306ff0000000000aa36a70500": "10000000",
+            "0x70764850851c761775a281b64f62ccde3efa573315ff0000000000aa36a70500": "5000000",
+            "0x3a23892ae4a79a21e0700579e7b5ac4df311d029b4ff0000000000aa36a70500": "0",
+            "0x2b03e9cf3851a7d6ea034a91f441a4f62f02e9028fff0000000000aa36a70500": "0"
+          },
+          "at": 1796652485055,
+          "durationMs": 4857
+        }
+      ],
+      "grants": []
+    },
+    {
+      "id": "operator-approval-mxdcjdo6-10",
+      "kind": "operator-approval",
+      "phase": "withdraw",
+      "title": "Allow the router to move your vault shares",
+      "userText": "A one-time permission, valid for a year, so the wallet can take your vault shares out in one step.",
+      "partnerText": "A group redemption goes through the router's pull path: each vault has its own share token, so the router pulls each leg itself. The user calls setOperator(router, until) on each confidential share token it has not approved yet, valid 365 days. The router can only pull for a join its holder sends, under an encryption proof bound to that holder.",
+      "whoCanDecrypt": [
+        "No encrypted value is created. The approval and its expiry are public."
+      ],
+      "startedAt": 1796652495722,
+      "endedAt": 1796652516000,
+      "actor": {
+        "address": "0x0Ce41686BdC551F930BA1DDeB4637B1368849116",
+        "role": "user",
+        "label": "You (wallet user)"
+      },
+      "contract": {
+        "address": "0xc8971a7ff76A16bB052F118d982985aF23325965",
+        "name": "cRWA Lending shares (confidential vault share token)",
+        "fn": "setOperator"
+      },
+      "tx": {
+        "hash": "0x57da9d57c21322bce3c044ac8775d21ebd04e313fbf6ab7240dcebe93af1cb20",
+        "block": "12289148",
+        "timestamp": 1796652516,
+        "from": "0x0Ce41686BdC551F930BA1DDeB4637B1368849116",
+        "to": "0xc8971a7ff76A16bB052F118d982985aF23325965",
+        "functionName": "setOperator",
+        "gasUsed": "128366",
+        "status": "success"
+      },
+      "handles": [],
+      "grants": []
+    },
+    {
+      "id": "operator-approval-mxdcjdtd-11",
+      "kind": "operator-approval",
+      "phase": "withdraw",
+      "title": "Allow the router to move your vault shares",
+      "userText": "A one-time permission, valid for a year, so the wallet can take your vault shares out in one step.",
+      "partnerText": "A group redemption goes through the router's pull path: each vault has its own share token, so the router pulls each leg itself. The user calls setOperator(router, until) on each confidential share token it has not approved yet, valid 365 days. The router can only pull for a join its holder sends, under an encryption proof bound to that holder.",
+      "whoCanDecrypt": [
+        "No encrypted value is created. The approval and its expiry are public."
+      ],
+      "startedAt": 1796652495722,
+      "endedAt": 1796652528000,
+      "actor": {
+        "address": "0x0Ce41686BdC551F930BA1DDeB4637B1368849116",
+        "role": "user",
+        "label": "You (wallet user)"
+      },
+      "contract": {
+        "address": "0x44F5446cCE7A49553Ba1A0d115c9Bc5E69F21781",
+        "name": "cFrontier shares (confidential vault share token)",
+        "fn": "setOperator"
+      },
+      "tx": {
+        "hash": "0x693350c99f8772e03f4a3142a6299ae393b2ac083fc17dcae61246491adf0f9c",
+        "block": "12289149",
+        "timestamp": 1796652528,
+        "from": "0x0Ce41686BdC551F930BA1DDeB4637B1368849116",
+        "to": "0x44F5446cCE7A49553Ba1A0d115c9Bc5E69F21781",
+        "functionName": "setOperator",
+        "gasUsed": "128366",
+        "status": "success"
+      },
+      "handles": [],
+      "grants": []
+    },
+    {
+      "id": "redeem-mxdcjdyg-12",
+      "kind": "redeem",
+      "phase": "withdraw",
+      "title": "Withdraw from the vault, privately",
+      "userText": "Your withdrawal joins this hour's group of withdrawals. How much you withdraw and from which vault stay hidden. The dollars arrive in your private balance after the group is processed, about an hour.",
+      "partnerText": "One transaction from the user: router.join(legs, proof). Each leg names a redeem batcher, its share token and an encrypted amount (the real share amount for the chosen vault, an encrypted zero for the other). For each leg the router verifies the amount as the user's own input, pulls it from the user with confidentialTransferFrom, joins the redeem batcher for the user and sweeps the remainder back.",
+      "whoCanDecrypt": [
+        "You: your position in each redeem batch (both legs), the joined amounts and your share balances.",
+        "Each redeem batch total is allowed to its batcher; after the first join of a batch it is also the router-to-batcher transfer handle, so the router and the share token hold it too. No account is allowed on it before dispatch."
+      ],
+      "startedAt": 1796652495722,
+      "endedAt": 1796652540000,
+      "actor": {
+        "address": "0x0Ce41686BdC551F930BA1DDeB4637B1368849116",
+        "role": "user",
+        "label": "You (wallet user)"
+      },
+      "contract": {
+        "address": "0xD5BBFF95F3401aeC3B111664F6b72EdAe73814e8",
+        "name": "Vault router",
+        "fn": "join"
+      },
+      "tx": {
+        "hash": "0xf01b83d171c5ec0081711419a84e911475b31ad6ca4baed90616b0a349f40dfc",
+        "block": "12289150",
+        "timestamp": 1796652540,
+        "from": "0x0Ce41686BdC551F930BA1DDeB4637B1368849116",
+        "to": "0xD5BBFF95F3401aeC3B111664F6b72EdAe73814e8",
+        "functionName": "join",
+        "gasUsed": "7417563",
+        "status": "success"
+      },
+      "handles": [
+        {
+          "handle": "0x9d7b5e69abe751de7c5059c3bb81cbe9dd90f26805ff0000000000aa36a70500",
+          "label": "amount cRWA Lending shares moved from You (wallet user) to Vault router",
+          "contract": "0xc8971a7ff76A16bB052F118d982985aF23325965"
+        },
+        {
+          "handle": "0x8ef7b1b340d5510ac667f924a928591b36161aefe5ff0000000000aa36a70500",
+          "label": "amount cRWA Lending shares moved from Vault router to RWA Lending redeem batcher; the same handle is also total of RWA Lending redeem batcher batch #2112",
+          "contract": "0xc8971a7ff76A16bB052F118d982985aF23325965"
+        },
+        {
+          "handle": "0x6a581fc43c86f4c123be5ab9737368de459812c07eff0000000000aa36a70500",
+          "label": "amount credited to You (wallet user) in RWA Lending redeem batcher batch #2112 (Joined event)",
+          "contract": "0x6475e7D437eC86C0dB95F97b603998F712682c92"
+        },
+        {
+          "handle": "0x58f399a7a0ebf7da1200b41d23b61f239b469681f6ff0000000000aa36a70500",
+          "label": "amount cRWA Lending shares moved from Vault router to You (wallet user)",
+          "contract": "0xc8971a7ff76A16bB052F118d982985aF23325965"
+        },
+        {
+          "handle": "0x5154ef233f2b08b18a2444944fe8ae04cc106e24ffff0000000000aa36a70500",
+          "label": "amount cFrontier shares moved from You (wallet user) to Vault router",
+          "contract": "0x44F5446cCE7A49553Ba1A0d115c9Bc5E69F21781"
+        },
+        {
+          "handle": "0x8a0fe7292adb4197a7dcde180fdf09b55691d3cc22ff0000000000aa36a70500",
+          "label": "amount cFrontier shares moved from Vault router to Frontier redeem batcher; the same handle is also total of Frontier redeem batcher batch #2112",
+          "contract": "0x44F5446cCE7A49553Ba1A0d115c9Bc5E69F21781"
+        },
+        {
+          "handle": "0x13ce9adfa01abbede20ce1ad7ce99d766a3de71636ff0000000000aa36a70500",
+          "label": "amount credited to You (wallet user) in Frontier redeem batcher batch #2112 (Joined event)",
+          "contract": "0xDA5bF86A820cC74BFFadA78Fe8009932ced50F5d"
+        },
+        {
+          "handle": "0x937f287c1c0212d85d543cda241d4fa482eeadbfe8ff0000000000aa36a70500",
+          "label": "amount cFrontier shares moved from Vault router to You (wallet user)",
+          "contract": "0x44F5446cCE7A49553Ba1A0d115c9Bc5E69F21781"
+        },
+        {
+          "handle": "0x1ec66619ecc18b67c1caa1fd0437318b680f1b2b83ff0000000000aa36a70500",
+          "label": "RWA Lending redeem batcher: cRWA Lending shares balance after this transaction",
+          "contract": "0xc8971a7ff76A16bB052F118d982985aF23325965"
+        },
+        {
+          "handle": "0x71bc802932ac7fdc4fdbb66a1f0e52504f7d7581a8ff0000000000aa36a70500",
+          "label": "Vault router: cFrontier shares balance after this transaction",
+          "contract": "0x44F5446cCE7A49553Ba1A0d115c9Bc5E69F21781"
+        },
+        {
+          "handle": "0x45297fb9e464167c2c4ceab83b939c5c766262c305ff0000000000aa36a70500",
+          "label": "your position in Frontier redeem batcher batch #2112",
+          "contract": "0xDA5bF86A820cC74BFFadA78Fe8009932ced50F5d"
+        },
+        {
+          "handle": "0xcfeea29f6603886bf682d1ab0af594087f1185162fff0000000000aa36a70500",
+          "label": "You (wallet user): cRWA Lending shares balance after this transaction",
+          "contract": "0xc8971a7ff76A16bB052F118d982985aF23325965"
+        },
+        {
+          "handle": "0xaf61dc7bba927f6a585321c6b31f4216bae7bf485eff0000000000aa36a70500",
+          "label": "Frontier redeem batcher: cFrontier shares balance after this transaction",
+          "contract": "0x44F5446cCE7A49553Ba1A0d115c9Bc5E69F21781"
+        },
+        {
+          "handle": "0x73d950d765f3eb3d79829ff258d9b6a064537309aaff0000000000aa36a70500",
+          "label": "your position in RWA Lending redeem batcher batch #2112",
+          "contract": "0x6475e7D437eC86C0dB95F97b603998F712682c92"
+        },
+        {
+          "handle": "0xb7250c0abedbcb2cd85306df785969fb9c8de39793ff0000000000aa36a70500",
+          "label": "You (wallet user): cFrontier shares balance after this transaction",
+          "contract": "0x44F5446cCE7A49553Ba1A0d115c9Bc5E69F21781"
+        },
+        {
+          "handle": "0x7121e269cb24cec81a10c260ef7303f5c59f4f6363ff0000000000aa36a70500",
+          "label": "Vault router: cRWA Lending shares balance after this transaction",
+          "contract": "0xc8971a7ff76A16bB052F118d982985aF23325965"
+        },
+        {
+          "handle": "0xa1fef62a0e88e739f1796da416b4a66d1495518e0cff0000000000aa36a70500",
+          "label": "intermediate cRWA Lending shares balance of You (wallet user) inside this transaction",
+          "contract": "0xc8971a7ff76A16bB052F118d982985aF23325965"
+        },
+        {
+          "handle": "0x43a5cfec2028f84c2474da5ad6c226da8af6aad62cff0000000000aa36a70500",
+          "label": "intermediate cRWA Lending shares balance of Vault router inside this transaction",
+          "contract": "0xc8971a7ff76A16bB052F118d982985aF23325965"
+        },
+        {
+          "handle": "0xa07e1d2bceca50d063f9c19370e1d1baf411986255ff0000000000aa36a70500",
+          "label": "intermediate cRWA Lending shares balance of Vault router inside this transaction",
+          "contract": "0xc8971a7ff76A16bB052F118d982985aF23325965"
+        },
+        {
+          "handle": "0x616adb79ba0b761b04e578ae4963b6044b74db6861ff0000000000aa36a70500",
+          "label": "intermediate cFrontier shares balance of You (wallet user) inside this transaction",
+          "contract": "0x44F5446cCE7A49553Ba1A0d115c9Bc5E69F21781"
+        },
+        {
+          "handle": "0x05f18413a706fe32a361ffe6d10a070eaa9f0c2373ff0000000000aa36a70500",
+          "label": "intermediate cFrontier shares balance of Vault router inside this transaction",
+          "contract": "0x44F5446cCE7A49553Ba1A0d115c9Bc5E69F21781"
+        },
+        {
+          "handle": "0x899e19a8e325f643e1651b03bf2db97d35ddf2b234ff0000000000aa36a70500",
+          "label": "intermediate cFrontier shares balance of Vault router inside this transaction",
+          "contract": "0x44F5446cCE7A49553Ba1A0d115c9Bc5E69F21781"
+        }
+      ],
+      "grants": [
+        {
+          "handle": "0xa1fef62a0e88e739f1796da416b4a66d1495518e0cff0000000000aa36a70500",
+          "handleLabel": "intermediate cRWA Lending shares balance of You (wallet user) inside this transaction",
+          "grantee": "0xc8971a7ff76A16bB052F118d982985aF23325965",
+          "grantedBy": "0xc8971a7ff76A16bB052F118d982985aF23325965",
+          "call": "FHE.allowThis",
+          "persistent": true,
+          "source": "acl-event"
+        },
+        {
+          "handle": "0xa1fef62a0e88e739f1796da416b4a66d1495518e0cff0000000000aa36a70500",
+          "handleLabel": "intermediate cRWA Lending shares balance of You (wallet user) inside this transaction",
+          "grantee": "0x0Ce41686BdC551F930BA1DDeB4637B1368849116",
+          "grantedBy": "0xc8971a7ff76A16bB052F118d982985aF23325965",
+          "call": "FHE.allow",
+          "persistent": true,
+          "source": "acl-event"
+        },
+        {
+          "handle": "0x43a5cfec2028f84c2474da5ad6c226da8af6aad62cff0000000000aa36a70500",
+          "handleLabel": "intermediate cRWA Lending shares balance of Vault router inside this transaction",
+          "grantee": "0xc8971a7ff76A16bB052F118d982985aF23325965",
+          "grantedBy": "0xc8971a7ff76A16bB052F118d982985aF23325965",
+          "call": "FHE.allowThis",
+          "persistent": true,
+          "source": "acl-event"
+        },
+        {
+          "handle": "0x43a5cfec2028f84c2474da5ad6c226da8af6aad62cff0000000000aa36a70500",
+          "handleLabel": "intermediate cRWA Lending shares balance of Vault router inside this transaction",
+          "grantee": "0xD5BBFF95F3401aeC3B111664F6b72EdAe73814e8",
+          "grantedBy": "0xc8971a7ff76A16bB052F118d982985aF23325965",
+          "call": "FHE.allow",
+          "persistent": true,
+          "source": "acl-event"
+        },
+        {
+          "handle": "0x9d7b5e69abe751de7c5059c3bb81cbe9dd90f26805ff0000000000aa36a70500",
+          "handleLabel": "amount cRWA Lending shares moved from You (wallet user) to Vault router",
+          "grantee": "0x0Ce41686BdC551F930BA1DDeB4637B1368849116",
+          "grantedBy": "0xc8971a7ff76A16bB052F118d982985aF23325965",
+          "call": "FHE.allow",
+          "persistent": true,
+          "source": "acl-event"
+        },
+        {
+          "handle": "0x9d7b5e69abe751de7c5059c3bb81cbe9dd90f26805ff0000000000aa36a70500",
+          "handleLabel": "amount cRWA Lending shares moved from You (wallet user) to Vault router",
+          "grantee": "0xD5BBFF95F3401aeC3B111664F6b72EdAe73814e8",
+          "grantedBy": "0xc8971a7ff76A16bB052F118d982985aF23325965",
+          "call": "FHE.allow",
+          "persistent": true,
+          "source": "acl-event"
+        },
+        {
+          "handle": "0x9d7b5e69abe751de7c5059c3bb81cbe9dd90f26805ff0000000000aa36a70500",
+          "handleLabel": "amount cRWA Lending shares moved from You (wallet user) to Vault router",
+          "grantee": "0xc8971a7ff76A16bB052F118d982985aF23325965",
+          "grantedBy": "0xc8971a7ff76A16bB052F118d982985aF23325965",
+          "call": "FHE.allowThis",
+          "persistent": true,
+          "source": "acl-event"
+        },
+        {
+          "handle": "0xa07e1d2bceca50d063f9c19370e1d1baf411986255ff0000000000aa36a70500",
+          "handleLabel": "intermediate cRWA Lending shares balance of Vault router inside this transaction",
+          "grantee": "0xc8971a7ff76A16bB052F118d982985aF23325965",
+          "grantedBy": "0xc8971a7ff76A16bB052F118d982985aF23325965",
+          "call": "FHE.allowThis",
+          "persistent": true,
+          "source": "acl-event"
+        },
+        {
+          "handle": "0xa07e1d2bceca50d063f9c19370e1d1baf411986255ff0000000000aa36a70500",
+          "handleLabel": "intermediate cRWA Lending shares balance of Vault router inside this transaction",
+          "grantee": "0xD5BBFF95F3401aeC3B111664F6b72EdAe73814e8",
+          "grantedBy": "0xc8971a7ff76A16bB052F118d982985aF23325965",
+          "call": "FHE.allow",
+          "persistent": true,
+          "source": "acl-event"
+        },
+        {
+          "handle": "0x1ec66619ecc18b67c1caa1fd0437318b680f1b2b83ff0000000000aa36a70500",
+          "handleLabel": "RWA Lending redeem batcher: cRWA Lending shares balance after this transaction",
+          "grantee": "0xc8971a7ff76A16bB052F118d982985aF23325965",
+          "grantedBy": "0xc8971a7ff76A16bB052F118d982985aF23325965",
+          "call": "FHE.allowThis",
+          "persistent": true,
+          "source": "acl-event"
+        },
+        {
+          "handle": "0x1ec66619ecc18b67c1caa1fd0437318b680f1b2b83ff0000000000aa36a70500",
+          "handleLabel": "RWA Lending redeem batcher: cRWA Lending shares balance after this transaction",
+          "grantee": "0x6475e7D437eC86C0dB95F97b603998F712682c92",
+          "grantedBy": "0xc8971a7ff76A16bB052F118d982985aF23325965",
+          "call": "FHE.allow",
+          "persistent": true,
+          "source": "acl-event"
+        },
+        {
+          "handle": "0x8ef7b1b340d5510ac667f924a928591b36161aefe5ff0000000000aa36a70500",
+          "handleLabel": "amount cRWA Lending shares moved from Vault router to RWA Lending redeem batcher; the same handle is also total of RWA Lending redeem batcher batch #2112",
+          "grantee": "0xD5BBFF95F3401aeC3B111664F6b72EdAe73814e8",
+          "grantedBy": "0xc8971a7ff76A16bB052F118d982985aF23325965",
+          "call": "FHE.allow",
+          "persistent": true,
+          "source": "acl-event"
+        },
+        {
+          "handle": "0x8ef7b1b340d5510ac667f924a928591b36161aefe5ff0000000000aa36a70500",
+          "handleLabel": "amount cRWA Lending shares moved from Vault router to RWA Lending redeem batcher; the same handle is also total of RWA Lending redeem batcher batch #2112",
+          "grantee": "0x6475e7D437eC86C0dB95F97b603998F712682c92",
+          "grantedBy": "0xc8971a7ff76A16bB052F118d982985aF23325965",
+          "call": "FHE.allow",
+          "persistent": true,
+          "source": "acl-event"
+        },
+        {
+          "handle": "0x8ef7b1b340d5510ac667f924a928591b36161aefe5ff0000000000aa36a70500",
+          "handleLabel": "amount cRWA Lending shares moved from Vault router to RWA Lending redeem batcher; the same handle is also total of RWA Lending redeem batcher batch #2112",
+          "grantee": "0xc8971a7ff76A16bB052F118d982985aF23325965",
+          "grantedBy": "0xc8971a7ff76A16bB052F118d982985aF23325965",
+          "call": "FHE.allowThis",
+          "persistent": true,
+          "source": "acl-event"
+        },
+        {
+          "handle": "0x8ef7b1b340d5510ac667f924a928591b36161aefe5ff0000000000aa36a70500",
+          "handleLabel": "amount cRWA Lending shares moved from Vault router to RWA Lending redeem batcher; the same handle is also total of RWA Lending redeem batcher batch #2112",
+          "grantee": "0x6475e7D437eC86C0dB95F97b603998F712682c92",
+          "grantedBy": "0x6475e7D437eC86C0dB95F97b603998F712682c92",
+          "call": "FHE.allowThis",
+          "persistent": true,
+          "source": "acl-event"
+        },
+        {
+          "handle": "0x73d950d765f3eb3d79829ff258d9b6a064537309aaff0000000000aa36a70500",
+          "handleLabel": "your position in RWA Lending redeem batcher batch #2112",
+          "grantee": "0x6475e7D437eC86C0dB95F97b603998F712682c92",
+          "grantedBy": "0x6475e7D437eC86C0dB95F97b603998F712682c92",
+          "call": "FHE.allowThis",
+          "persistent": true,
+          "source": "acl-event"
+        },
+        {
+          "handle": "0x6a581fc43c86f4c123be5ab9737368de459812c07eff0000000000aa36a70500",
+          "handleLabel": "amount credited to You (wallet user) in RWA Lending redeem batcher batch #2112 (Joined event)",
+          "grantee": "0x6475e7D437eC86C0dB95F97b603998F712682c92",
+          "grantedBy": "0x6475e7D437eC86C0dB95F97b603998F712682c92",
+          "call": "FHE.allowThis",
+          "persistent": true,
+          "source": "acl-event"
+        },
+        {
+          "handle": "0x73d950d765f3eb3d79829ff258d9b6a064537309aaff0000000000aa36a70500",
+          "handleLabel": "your position in RWA Lending redeem batcher batch #2112",
+          "grantee": "0x0Ce41686BdC551F930BA1DDeB4637B1368849116",
+          "grantedBy": "0x6475e7D437eC86C0dB95F97b603998F712682c92",
+          "call": "FHE.allow",
+          "persistent": true,
+          "source": "acl-event"
+        },
+        {
+          "handle": "0x6a581fc43c86f4c123be5ab9737368de459812c07eff0000000000aa36a70500",
+          "handleLabel": "amount credited to You (wallet user) in RWA Lending redeem batcher batch #2112 (Joined event)",
+          "grantee": "0x0Ce41686BdC551F930BA1DDeB4637B1368849116",
+          "grantedBy": "0x6475e7D437eC86C0dB95F97b603998F712682c92",
+          "call": "FHE.allow",
+          "persistent": true,
+          "source": "acl-event"
+        },
+        {
+          "handle": "0x7121e269cb24cec81a10c260ef7303f5c59f4f6363ff0000000000aa36a70500",
+          "handleLabel": "Vault router: cRWA Lending shares balance after this transaction",
+          "grantee": "0xc8971a7ff76A16bB052F118d982985aF23325965",
+          "grantedBy": "0xc8971a7ff76A16bB052F118d982985aF23325965",
+          "call": "FHE.allowThis",
+          "persistent": true,
+          "source": "acl-event"
+        },
+        {
+          "handle": "0x7121e269cb24cec81a10c260ef7303f5c59f4f6363ff0000000000aa36a70500",
+          "handleLabel": "Vault router: cRWA Lending shares balance after this transaction",
+          "grantee": "0xD5BBFF95F3401aeC3B111664F6b72EdAe73814e8",
+          "grantedBy": "0xc8971a7ff76A16bB052F118d982985aF23325965",
+          "call": "FHE.allow",
+          "persistent": true,
+          "source": "acl-event"
+        },
+        {
+          "handle": "0xcfeea29f6603886bf682d1ab0af594087f1185162fff0000000000aa36a70500",
+          "handleLabel": "You (wallet user): cRWA Lending shares balance after this transaction",
+          "grantee": "0xc8971a7ff76A16bB052F118d982985aF23325965",
+          "grantedBy": "0xc8971a7ff76A16bB052F118d982985aF23325965",
+          "call": "FHE.allowThis",
+          "persistent": true,
+          "source": "acl-event"
+        },
+        {
+          "handle": "0xcfeea29f6603886bf682d1ab0af594087f1185162fff0000000000aa36a70500",
+          "handleLabel": "You (wallet user): cRWA Lending shares balance after this transaction",
+          "grantee": "0x0Ce41686BdC551F930BA1DDeB4637B1368849116",
+          "grantedBy": "0xc8971a7ff76A16bB052F118d982985aF23325965",
+          "call": "FHE.allow",
+          "persistent": true,
+          "source": "acl-event"
+        },
+        {
+          "handle": "0x58f399a7a0ebf7da1200b41d23b61f239b469681f6ff0000000000aa36a70500",
+          "handleLabel": "amount cRWA Lending shares moved from Vault router to You (wallet user)",
+          "grantee": "0xD5BBFF95F3401aeC3B111664F6b72EdAe73814e8",
+          "grantedBy": "0xc8971a7ff76A16bB052F118d982985aF23325965",
+          "call": "FHE.allow",
+          "persistent": true,
+          "source": "acl-event"
+        },
+        {
+          "handle": "0x58f399a7a0ebf7da1200b41d23b61f239b469681f6ff0000000000aa36a70500",
+          "handleLabel": "amount cRWA Lending shares moved from Vault router to You (wallet user)",
+          "grantee": "0x0Ce41686BdC551F930BA1DDeB4637B1368849116",
+          "grantedBy": "0xc8971a7ff76A16bB052F118d982985aF23325965",
+          "call": "FHE.allow",
+          "persistent": true,
+          "source": "acl-event"
+        },
+        {
+          "handle": "0x58f399a7a0ebf7da1200b41d23b61f239b469681f6ff0000000000aa36a70500",
+          "handleLabel": "amount cRWA Lending shares moved from Vault router to You (wallet user)",
+          "grantee": "0xc8971a7ff76A16bB052F118d982985aF23325965",
+          "grantedBy": "0xc8971a7ff76A16bB052F118d982985aF23325965",
+          "call": "FHE.allowThis",
+          "persistent": true,
+          "source": "acl-event"
+        },
+        {
+          "handle": "0x616adb79ba0b761b04e578ae4963b6044b74db6861ff0000000000aa36a70500",
+          "handleLabel": "intermediate cFrontier shares balance of You (wallet user) inside this transaction",
+          "grantee": "0x44F5446cCE7A49553Ba1A0d115c9Bc5E69F21781",
+          "grantedBy": "0x44F5446cCE7A49553Ba1A0d115c9Bc5E69F21781",
+          "call": "FHE.allowThis",
+          "persistent": true,
+          "source": "acl-event"
+        },
+        {
+          "handle": "0x616adb79ba0b761b04e578ae4963b6044b74db6861ff0000000000aa36a70500",
+          "handleLabel": "intermediate cFrontier shares balance of You (wallet user) inside this transaction",
+          "grantee": "0x0Ce41686BdC551F930BA1DDeB4637B1368849116",
+          "grantedBy": "0x44F5446cCE7A49553Ba1A0d115c9Bc5E69F21781",
+          "call": "FHE.allow",
+          "persistent": true,
+          "source": "acl-event"
+        },
+        {
+          "handle": "0x05f18413a706fe32a361ffe6d10a070eaa9f0c2373ff0000000000aa36a70500",
+          "handleLabel": "intermediate cFrontier shares balance of Vault router inside this transaction",
+          "grantee": "0x44F5446cCE7A49553Ba1A0d115c9Bc5E69F21781",
+          "grantedBy": "0x44F5446cCE7A49553Ba1A0d115c9Bc5E69F21781",
+          "call": "FHE.allowThis",
+          "persistent": true,
+          "source": "acl-event"
+        },
+        {
+          "handle": "0x05f18413a706fe32a361ffe6d10a070eaa9f0c2373ff0000000000aa36a70500",
+          "handleLabel": "intermediate cFrontier shares balance of Vault router inside this transaction",
+          "grantee": "0xD5BBFF95F3401aeC3B111664F6b72EdAe73814e8",
+          "grantedBy": "0x44F5446cCE7A49553Ba1A0d115c9Bc5E69F21781",
+          "call": "FHE.allow",
+          "persistent": true,
+          "source": "acl-event"
+        },
+        {
+          "handle": "0x5154ef233f2b08b18a2444944fe8ae04cc106e24ffff0000000000aa36a70500",
+          "handleLabel": "amount cFrontier shares moved from You (wallet user) to Vault router",
+          "grantee": "0x0Ce41686BdC551F930BA1DDeB4637B1368849116",
+          "grantedBy": "0x44F5446cCE7A49553Ba1A0d115c9Bc5E69F21781",
+          "call": "FHE.allow",
+          "persistent": true,
+          "source": "acl-event"
+        },
+        {
+          "handle": "0x5154ef233f2b08b18a2444944fe8ae04cc106e24ffff0000000000aa36a70500",
+          "handleLabel": "amount cFrontier shares moved from You (wallet user) to Vault router",
+          "grantee": "0xD5BBFF95F3401aeC3B111664F6b72EdAe73814e8",
+          "grantedBy": "0x44F5446cCE7A49553Ba1A0d115c9Bc5E69F21781",
+          "call": "FHE.allow",
+          "persistent": true,
+          "source": "acl-event"
+        },
+        {
+          "handle": "0x5154ef233f2b08b18a2444944fe8ae04cc106e24ffff0000000000aa36a70500",
+          "handleLabel": "amount cFrontier shares moved from You (wallet user) to Vault router",
+          "grantee": "0x44F5446cCE7A49553Ba1A0d115c9Bc5E69F21781",
+          "grantedBy": "0x44F5446cCE7A49553Ba1A0d115c9Bc5E69F21781",
+          "call": "FHE.allowThis",
+          "persistent": true,
+          "source": "acl-event"
+        },
+        {
+          "handle": "0x899e19a8e325f643e1651b03bf2db97d35ddf2b234ff0000000000aa36a70500",
+          "handleLabel": "intermediate cFrontier shares balance of Vault router inside this transaction",
+          "grantee": "0x44F5446cCE7A49553Ba1A0d115c9Bc5E69F21781",
+          "grantedBy": "0x44F5446cCE7A49553Ba1A0d115c9Bc5E69F21781",
+          "call": "FHE.allowThis",
+          "persistent": true,
+          "source": "acl-event"
+        },
+        {
+          "handle": "0x899e19a8e325f643e1651b03bf2db97d35ddf2b234ff0000000000aa36a70500",
+          "handleLabel": "intermediate cFrontier shares balance of Vault router inside this transaction",
+          "grantee": "0xD5BBFF95F3401aeC3B111664F6b72EdAe73814e8",
+          "grantedBy": "0x44F5446cCE7A49553Ba1A0d115c9Bc5E69F21781",
+          "call": "FHE.allow",
+          "persistent": true,
+          "source": "acl-event"
+        },
+        {
+          "handle": "0xaf61dc7bba927f6a585321c6b31f4216bae7bf485eff0000000000aa36a70500",
+          "handleLabel": "Frontier redeem batcher: cFrontier shares balance after this transaction",
+          "grantee": "0x44F5446cCE7A49553Ba1A0d115c9Bc5E69F21781",
+          "grantedBy": "0x44F5446cCE7A49553Ba1A0d115c9Bc5E69F21781",
+          "call": "FHE.allowThis",
+          "persistent": true,
+          "source": "acl-event"
+        },
+        {
+          "handle": "0xaf61dc7bba927f6a585321c6b31f4216bae7bf485eff0000000000aa36a70500",
+          "handleLabel": "Frontier redeem batcher: cFrontier shares balance after this transaction",
+          "grantee": "0xDA5bF86A820cC74BFFadA78Fe8009932ced50F5d",
+          "grantedBy": "0x44F5446cCE7A49553Ba1A0d115c9Bc5E69F21781",
+          "call": "FHE.allow",
+          "persistent": true,
+          "source": "acl-event"
+        },
+        {
+          "handle": "0x8a0fe7292adb4197a7dcde180fdf09b55691d3cc22ff0000000000aa36a70500",
+          "handleLabel": "amount cFrontier shares moved from Vault router to Frontier redeem batcher; the same handle is also total of Frontier redeem batcher batch #2112",
+          "grantee": "0xD5BBFF95F3401aeC3B111664F6b72EdAe73814e8",
+          "grantedBy": "0x44F5446cCE7A49553Ba1A0d115c9Bc5E69F21781",
+          "call": "FHE.allow",
+          "persistent": true,
+          "source": "acl-event"
+        },
+        {
+          "handle": "0x8a0fe7292adb4197a7dcde180fdf09b55691d3cc22ff0000000000aa36a70500",
+          "handleLabel": "amount cFrontier shares moved from Vault router to Frontier redeem batcher; the same handle is also total of Frontier redeem batcher batch #2112",
+          "grantee": "0xDA5bF86A820cC74BFFadA78Fe8009932ced50F5d",
+          "grantedBy": "0x44F5446cCE7A49553Ba1A0d115c9Bc5E69F21781",
+          "call": "FHE.allow",
+          "persistent": true,
+          "source": "acl-event"
+        },
+        {
+          "handle": "0x8a0fe7292adb4197a7dcde180fdf09b55691d3cc22ff0000000000aa36a70500",
+          "handleLabel": "amount cFrontier shares moved from Vault router to Frontier redeem batcher; the same handle is also total of Frontier redeem batcher batch #2112",
+          "grantee": "0x44F5446cCE7A49553Ba1A0d115c9Bc5E69F21781",
+          "grantedBy": "0x44F5446cCE7A49553Ba1A0d115c9Bc5E69F21781",
+          "call": "FHE.allowThis",
+          "persistent": true,
+          "source": "acl-event"
+        },
+        {
+          "handle": "0x8a0fe7292adb4197a7dcde180fdf09b55691d3cc22ff0000000000aa36a70500",
+          "handleLabel": "amount cFrontier shares moved from Vault router to Frontier redeem batcher; the same handle is also total of Frontier redeem batcher batch #2112",
+          "grantee": "0xDA5bF86A820cC74BFFadA78Fe8009932ced50F5d",
+          "grantedBy": "0xDA5bF86A820cC74BFFadA78Fe8009932ced50F5d",
+          "call": "FHE.allowThis",
+          "persistent": true,
+          "source": "acl-event"
+        },
+        {
+          "handle": "0x45297fb9e464167c2c4ceab83b939c5c766262c305ff0000000000aa36a70500",
+          "handleLabel": "your position in Frontier redeem batcher batch #2112",
+          "grantee": "0xDA5bF86A820cC74BFFadA78Fe8009932ced50F5d",
+          "grantedBy": "0xDA5bF86A820cC74BFFadA78Fe8009932ced50F5d",
+          "call": "FHE.allowThis",
+          "persistent": true,
+          "source": "acl-event"
+        },
+        {
+          "handle": "0x13ce9adfa01abbede20ce1ad7ce99d766a3de71636ff0000000000aa36a70500",
+          "handleLabel": "amount credited to You (wallet user) in Frontier redeem batcher batch #2112 (Joined event)",
+          "grantee": "0xDA5bF86A820cC74BFFadA78Fe8009932ced50F5d",
+          "grantedBy": "0xDA5bF86A820cC74BFFadA78Fe8009932ced50F5d",
+          "call": "FHE.allowThis",
+          "persistent": true,
+          "source": "acl-event"
+        },
+        {
+          "handle": "0x45297fb9e464167c2c4ceab83b939c5c766262c305ff0000000000aa36a70500",
+          "handleLabel": "your position in Frontier redeem batcher batch #2112",
+          "grantee": "0x0Ce41686BdC551F930BA1DDeB4637B1368849116",
+          "grantedBy": "0xDA5bF86A820cC74BFFadA78Fe8009932ced50F5d",
+          "call": "FHE.allow",
+          "persistent": true,
+          "source": "acl-event"
+        },
+        {
+          "handle": "0x13ce9adfa01abbede20ce1ad7ce99d766a3de71636ff0000000000aa36a70500",
+          "handleLabel": "amount credited to You (wallet user) in Frontier redeem batcher batch #2112 (Joined event)",
+          "grantee": "0x0Ce41686BdC551F930BA1DDeB4637B1368849116",
+          "grantedBy": "0xDA5bF86A820cC74BFFadA78Fe8009932ced50F5d",
+          "call": "FHE.allow",
+          "persistent": true,
+          "source": "acl-event"
+        },
+        {
+          "handle": "0x71bc802932ac7fdc4fdbb66a1f0e52504f7d7581a8ff0000000000aa36a70500",
+          "handleLabel": "Vault router: cFrontier shares balance after this transaction",
+          "grantee": "0x44F5446cCE7A49553Ba1A0d115c9Bc5E69F21781",
+          "grantedBy": "0x44F5446cCE7A49553Ba1A0d115c9Bc5E69F21781",
+          "call": "FHE.allowThis",
+          "persistent": true,
+          "source": "acl-event"
+        },
+        {
+          "handle": "0x71bc802932ac7fdc4fdbb66a1f0e52504f7d7581a8ff0000000000aa36a70500",
+          "handleLabel": "Vault router: cFrontier shares balance after this transaction",
+          "grantee": "0xD5BBFF95F3401aeC3B111664F6b72EdAe73814e8",
+          "grantedBy": "0x44F5446cCE7A49553Ba1A0d115c9Bc5E69F21781",
+          "call": "FHE.allow",
+          "persistent": true,
+          "source": "acl-event"
+        },
+        {
+          "handle": "0xb7250c0abedbcb2cd85306df785969fb9c8de39793ff0000000000aa36a70500",
+          "handleLabel": "You (wallet user): cFrontier shares balance after this transaction",
+          "grantee": "0x44F5446cCE7A49553Ba1A0d115c9Bc5E69F21781",
+          "grantedBy": "0x44F5446cCE7A49553Ba1A0d115c9Bc5E69F21781",
+          "call": "FHE.allowThis",
+          "persistent": true,
+          "source": "acl-event"
+        },
+        {
+          "handle": "0xb7250c0abedbcb2cd85306df785969fb9c8de39793ff0000000000aa36a70500",
+          "handleLabel": "You (wallet user): cFrontier shares balance after this transaction",
+          "grantee": "0x0Ce41686BdC551F930BA1DDeB4637B1368849116",
+          "grantedBy": "0x44F5446cCE7A49553Ba1A0d115c9Bc5E69F21781",
+          "call": "FHE.allow",
+          "persistent": true,
+          "source": "acl-event"
+        },
+        {
+          "handle": "0x937f287c1c0212d85d543cda241d4fa482eeadbfe8ff0000000000aa36a70500",
+          "handleLabel": "amount cFrontier shares moved from Vault router to You (wallet user)",
+          "grantee": "0xD5BBFF95F3401aeC3B111664F6b72EdAe73814e8",
+          "grantedBy": "0x44F5446cCE7A49553Ba1A0d115c9Bc5E69F21781",
+          "call": "FHE.allow",
+          "persistent": true,
+          "source": "acl-event"
+        },
+        {
+          "handle": "0x937f287c1c0212d85d543cda241d4fa482eeadbfe8ff0000000000aa36a70500",
+          "handleLabel": "amount cFrontier shares moved from Vault router to You (wallet user)",
+          "grantee": "0x0Ce41686BdC551F930BA1DDeB4637B1368849116",
+          "grantedBy": "0x44F5446cCE7A49553Ba1A0d115c9Bc5E69F21781",
+          "call": "FHE.allow",
+          "persistent": true,
+          "source": "acl-event"
+        },
+        {
+          "handle": "0x937f287c1c0212d85d543cda241d4fa482eeadbfe8ff0000000000aa36a70500",
+          "handleLabel": "amount cFrontier shares moved from Vault router to You (wallet user)",
+          "grantee": "0x44F5446cCE7A49553Ba1A0d115c9Bc5E69F21781",
+          "grantedBy": "0x44F5446cCE7A49553Ba1A0d115c9Bc5E69F21781",
+          "call": "FHE.allowThis",
+          "persistent": true,
+          "source": "acl-event"
+        },
+        {
+          "handle": "0x",
+          "handleLabel": "each leg amount (encrypted input)",
+          "grantee": "0x0000000000000000000000000000000000000000",
+          "grantedBy": "0x0000000000000000000000000000000000000000",
+          "call": "FHE.allowTransient",
+          "persistent": false,
+          "source": "contract-source",
+          "granteeText": "Vault router",
+          "byText": "FHEVM executor verifyInput",
+          "why": "_verifyAllocation binds the leg to the user."
+        },
+        {
+          "handle": "0x",
+          "handleLabel": "each leg amount",
+          "grantee": "0x0000000000000000000000000000000000000000",
+          "grantedBy": "0x0000000000000000000000000000000000000000",
+          "call": "FHE.allowTransient",
+          "persistent": false,
+          "source": "contract-source",
+          "granteeText": "share token of that leg",
+          "byText": "Vault router",
+          "why": "join(): FHE.allowTransient(amount, token) before confidentialTransferFrom(user, router, amount)."
+        },
+        {
+          "handle": "0x",
+          "handleLabel": "each leg amount",
+          "grantee": "0x0000000000000000000000000000000000000000",
+          "grantedBy": "0x0000000000000000000000000000000000000000",
+          "call": "FHE.allowTransient",
+          "persistent": false,
+          "source": "contract-source",
+          "granteeText": "Redeem batcher of that leg",
+          "byText": "Vault router",
+          "why": "_joinThroughBatcher: FHE.allowTransient(amount, batcher)."
+        },
+        {
+          "handle": "0x",
+          "handleLabel": "each leg amount",
+          "grantee": "0x0000000000000000000000000000000000000000",
+          "grantedBy": "0x0000000000000000000000000000000000000000",
+          "call": "FHE.allowTransient",
+          "persistent": false,
+          "source": "contract-source",
+          "granteeText": "share token of that leg",
+          "byText": "Redeem batcher",
+          "why": "join(): FHE.allowTransient(amount, fromToken) before pulling it from the router."
+        },
+        {
+          "handle": "0x",
+          "handleLabel": "amount received by each batcher",
+          "grantee": "0x0000000000000000000000000000000000000000",
+          "grantedBy": "0x0000000000000000000000000000000000000000",
+          "call": "FHE.allowTransient",
+          "persistent": false,
+          "source": "contract-source",
+          "granteeText": "Redeem batcher of that leg",
+          "byText": "share token",
+          "why": "confidentialTransferFrom returns the transferred handle to its caller (inferred: cShare source unpublished; standard ERC-7984 behaviour)."
+        },
+        {
+          "handle": "0x",
+          "handleLabel": "joined amount",
+          "grantee": "0x0000000000000000000000000000000000000000",
+          "grantedBy": "0x0000000000000000000000000000000000000000",
+          "call": "FHE.allowTransient",
+          "persistent": false,
+          "source": "contract-source",
+          "granteeText": "Vault router",
+          "byText": "Redeem batcher",
+          "why": "join() returns the joined handle to its caller."
+        }
+      ],
+      "batches": [
+        {
+          "vaultId": "bitwise",
+          "batcher": "0x6475e7D437eC86C0dB95F97b603998F712682c92",
+          "batchId": "2112",
+          "direction": "redeem",
+          "state": "pending"
+        },
+        {
+          "vaultId": "gauntlet",
+          "batcher": "0xDA5bF86A820cC74BFFadA78Fe8009932ced50F5d",
+          "batchId": "2112",
+          "direction": "redeem",
+          "state": "pending"
+        }
+      ],
+      "chosenVaultId": "bitwise",
+      "decryptions": [],
+      "notes": [
+        "Chosen vault: RWA Lending. Shares: 10. Decoy leg: encrypted zero."
       ]
     }
   ],

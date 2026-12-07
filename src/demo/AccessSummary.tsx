@@ -36,7 +36,8 @@ export function AccessSummary() {
       <p className="small muted">
         Caveats: cUSDC's owner can add observers with wildcard decryption rights over values cUSDC is allowed on (none today, on
         Sepolia and mainnet). On a quiet network a batch with one depositor reveals that depositor's amount, and an empty decoy batch is
-        canceled, which reveals the chosen vault. Our run was such a case.
+        canceled, which reveals the chosen vault. In our run the Frontier decoy batch was canceled (total 0), while the RWA Lending batch
+        settled a total of 11 from two depositors (us with 10 and one other address), so the split stayed private.
       </p>
     </details>
   );

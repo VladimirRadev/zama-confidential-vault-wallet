@@ -291,8 +291,13 @@ export async function annotateTx(ctx: AnnotateContext, hash: Hex, focus?: Addres
   // the focused batcher or the user is allowed on (with every grant on those handles).
   let relevant: Set<Hex> | undefined;
   if (focus && innerCount !== undefined) {
-    const keep = new Set([getAddress(focus), getAddress(user)]);
-    relevant = new Set(allowed.filter((g) => keep.has(g.account) || keep.has(g.caller)).map((g) => g.handle));
+    // Keep a handle when it is granted to the user, or when our batcher touches it and no other
+    // unknown account (another depositor served in the same batch) is granted on it.
+    const known = new Set(Object.keys(labels).map((a) => getAddress(a)));
+    const toUser = new Set(allowed.filter((g) => g.account === getAddress(user)).map((g) => g.handle));
+    const toStranger = new Set(allowed.filter((g) => !known.has(g.account)).map((g) => g.handle));
+    const touched = new Set(allowed.filter((g) => g.account === getAddress(focus) || g.caller === getAddress(focus)).map((g) => g.handle));
+    relevant = new Set([...toUser, ...[...touched].filter((h) => !toStranger.has(h))]);
   }
   const isRelevant = (h: Hex) => !relevant || relevant.has(h);
   const grants: AccessGrant[] = allowed.filter((g) => isRelevant(g.handle)).map((g) => ({

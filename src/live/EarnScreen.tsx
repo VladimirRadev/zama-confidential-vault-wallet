@@ -362,7 +362,7 @@ function JoinRow({ join, run, flow, act, busy, account }: { join: RunStep; run: 
     <div className="join">
       <div>
         <b>
-          {verb} into {info.label}
+          {verb} {join.kind === "deposit" ? "into" : "from"} {info.label}
         </b>{" "}
         <span className="muted small">
           {sofiaTime(join.endedAt)} · batch #{chosen.batchId} · <span className={`state state-${batch?.state}`}>{batch?.state ?? "…"}</span>
