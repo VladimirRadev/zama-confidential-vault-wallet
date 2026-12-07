@@ -3,7 +3,7 @@ import { NotEntitledError, type ZamaSDK } from "@zama-fhe/sdk";
 import type { BatchRef, VaultClient } from "@zama-fhe/sdk/vaults";
 import { CUSDC, USDC, USDC_GROUP, VAULT_INFO, VAULT_ROUTER, vaultByBatcher, type VaultId } from "./addresses";
 import { annotateTx, labelOf, type Annotation } from "./annotate";
-import { COPY } from "./copy";
+import { COPY, REDEEM_COPY } from "./copy";
 import { findBatchEvents } from "./lifecycle";
 import { stepId, type Recorder } from "./recorder";
 import { fmt } from "./format-amount";
@@ -375,7 +375,8 @@ export class EarnFlow {
             hash,
             {
               actor: keeperActor(from),
-              title: `${COPY[kind].title} (${info.label}, ${tag})`,
+              ...(leg.direction === "redeem" ? REDEEM_COPY[kind] : {}),
+              title: `${(leg.direction === "redeem" ? REDEEM_COPY[kind]?.title : undefined) ?? COPY[kind].title} (${info.label}, ${tag})`,
               batches: [{ ...leg, ...extra.batches?.[0] }],
               ...extra,
             },

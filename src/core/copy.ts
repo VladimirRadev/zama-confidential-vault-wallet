@@ -97,8 +97,8 @@ export const COPY: Record<StepKind, StepCopy> = {
     title: "The group is sent to the vault",
     userText: "The group's total is being converted. Only the total of the group becomes visible, never your part of it.",
     partnerText:
-      "A keeper (Zama's operator service; the call is permissionless) calls dispatchBatch() on the batcher. The batcher hands the encrypted batch total to cUSDC.unwrap(batcher, batcher, total), which burns it and calls FHE.makePubliclyDecryptable on the burned amount. The next batch opens in the same transaction.",
-    transient: [{ handle: "batch total", grantee: "cUSDC", by: "Batcher", why: "dispatchBatch: FHE.allowTransient(amountToUnwrap, fromToken) so the wrapper can burn it." }],
+      "The protocol's operator service (the keeper; the call is permissionless) calls dispatchBatch() on the batcher, batched with other batchers' calls in one Multicall3 transaction. The batcher hands the encrypted batch total to cUSDC.unwrap(batcher, batcher, total), which burns it and calls FHE.makePubliclyDecryptable on the burned amount. The next batch opens in the same transaction.",
+    transient: [{ handle: "batch total", grantee: "the batcher's input token (cUSDC for a deposit, cShare for a withdrawal)", by: "Batcher", why: "dispatchBatch: FHE.allowTransient(amountToUnwrap, fromToken) so the wrapper can burn it." }],
     whoCanDecrypt: [
       "Anyone can now request the public decryption of the batch total through the relayer and the KMS (it was marked with FHE.makePubliclyDecryptable).",
       "Individual positions stay encrypted: only each depositor can decrypt their own.",
@@ -123,7 +123,7 @@ export const COPY: Record<StepKind, StepCopy> = {
     userText: "Your share of the vault is now in your private balance. The keeper delivered it for you, at no cost to you.",
     partnerText:
       "claim(batchId, user) is permissionless and always pays the account named, so the keeper delivers it. The batcher computes deposit x rate / 10^6 on the encrypted position and sends that many confidential shares to the user with toToken.confidentialTransfer. The position is reset to an encrypted zero.",
-    transient: [{ handle: "amount to send", grantee: "confidential share token", by: "Batcher", why: "_claim: FHE.allowTransient(amountToSend, toToken) before confidentialTransfer." }],
+    transient: [{ handle: "amount to send", grantee: "the batcher's output token (cShare for a deposit, cUSDC for a withdrawal)", by: "Batcher", why: "_claim: FHE.allowTransient(amountToSend, toToken) before confidentialTransfer." }],
     whoCanDecrypt: [
       "You: your new confidential share balance, the claimed amount and your reset position.",
       "The keeper who sent the claim gains no access to any of them.",
@@ -177,5 +177,28 @@ export const COPY: Record<StepKind, StepCopy> = {
     partnerText:
       "The SDK fetched the public decryption (cleartext and KMS proof) and sent cUSDC.finalizeUnwrap(requestId, cleartext, proof). The wrapper verifies the proof with FHE.checkSignatures and transfers the public USDC.",
     whoCanDecrypt: ["The amount is public in the calldata and in the UnwrapFinalized event."],
+  },
+};
+
+/** Wording for the lifecycle steps of a redeem batch (shares in, cUSDC out). */
+export const REDEEM_COPY: Partial<Record<StepKind, Partial<StepCopy>>> = {
+  dispatch: {
+    title: "The withdrawal group is sent to the vault",
+    userText: "This hour's withdrawals are being processed together. Only the group's total becomes visible.",
+    partnerText:
+      "The keeper calls dispatchBatch() on the redeem batcher. The batcher hands the encrypted total of shares to the share token's unwrap, which burns it and marks it publicly decryptable. The next redeem batch opens.",
+  },
+  finalize: {
+    title: "The vault pays out the withdrawal group",
+    userText: "The vault paid out the group at one price for everyone. Your dollars are ready.",
+    partnerText:
+      "The keeper submitted the public decryption of the share total with its KMS proof (dispatchBatchCallback). The redeem batcher redeems the shares from the ERC-4626 vault, wraps the USDC it receives into cUSDC and freezes the exchange rate (USDC per share, 6 decimals).",
+  },
+  claim: {
+    title: "Your dollars arrive in your private balance",
+    userText: "Your dollars are back in your private balance. The keeper delivered them for you, at no cost to you.",
+    partnerText:
+      "claim(batchId, user) on the redeem batcher computes position x rate / 10^6 on the encrypted position and sends that much cUSDC to the user with confidentialTransfer. Only the user can decrypt the amount.",
+    whoCanDecrypt: ["You: your new cUSDC balance, the claimed amount and your reset position.", "The keeper who sent the claim gains no access."],
   },
 };
