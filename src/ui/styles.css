@@ -32,7 +32,7 @@ p { margin: 0.4rem 0 0.8rem; }
 .topbar nav { display: flex; gap: 1rem; flex: 1; }
 .topbar nav a { color: var(--muted); padding: 0.3rem 0.2rem; }
 .topbar nav a.active { color: var(--brand); border-bottom: 2px solid var(--brand); }
-.toggle { display: flex; gap: 0.4rem; align-items: center; font-size: 0.9rem; cursor: pointer; background: var(--brand-soft); padding: 0.35rem 0.7rem; border-radius: 999px; }
+.toggle { flex: 0 0 auto; display: flex; gap: 0.4rem; align-items: center; font-size: 0.9rem; cursor: pointer; background: var(--brand-soft); padding: 0.35rem 0.7rem; border-radius: 999px; }
 main { max-width: 1280px; margin: 0 auto; padding: 1.2rem; }
 .footer { max-width: 1280px; margin: 1rem auto 2rem; padding: 0 1.2rem; color: var(--muted); font-size: 0.8rem; }
 
@@ -124,3 +124,4 @@ input[type="password"] { min-width: 22rem; }
 .grant-group { margin: 0.8rem 0; }
 .raw pre { max-height: 400px; overflow: auto; font-size: 0.75rem; background: #faf9fd; padding: 0.6rem; border-radius: 8px; }
 .setup .card h2 { margin-bottom: 0.3rem; }
+.toggle input { min-width: 0; }

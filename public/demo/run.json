@@ -1,1 +1,327 @@
-{"version":1,"steps":[]}
+{
+  "version": 1,
+  "partner": "Larkspur Wallet (fictional self-custodial wallet)",
+  "network": {
+    "chainId": 11155111,
+    "name": "Sepolia",
+    "explorer": "https://sepolia.etherscan.io"
+  },
+  "sdk": {
+    "core": "@zama-fhe/sdk@3.9.2",
+    "react": "@zama-fhe/react-sdk@3.9.2"
+  },
+  "signerMode": "embedded",
+  "account": "0x0Ce41686BdC551F930BA1DDeB4637B1368849116",
+  "group": {
+    "id": "harbor-usdc",
+    "vaults": [
+      {
+        "id": "bitwise",
+        "label": "RWA Lending",
+        "depositBatcher": "0x64D3E697543C03AA37639d671A46F521C3b0e6Fe",
+        "redeemBatcher": "0x6475e7D437eC86C0dB95F97b603998F712682c92",
+        "cShare": "0xc8971a7ff76A16bB052F118d982985aF23325965"
+      },
+      {
+        "id": "gauntlet",
+        "label": "Frontier",
+        "depositBatcher": "0x6e4e16009438B869D73991b415C2de103d7F1a66",
+        "redeemBatcher": "0xDA5bF86A820cC74BFFadA78Fe8009932ced50F5d",
+        "cShare": "0x44F5446cCE7A49553Ba1A0d115c9Bc5E69F21781"
+      }
+    ]
+  },
+  "labels": {
+    "0x9b5Cd13b8eFbB58Dc25A05CF411D8056058aDFfF": "USDC (public ERC-20, Sepolia mock)",
+    "0x7c5BF43B851c1dff1a4feE8dB225b87f2C223639": "cUSDC (confidential USDC wrapper)",
+    "0xD5BBFF95F3401aeC3B111664F6b72EdAe73814e8": "Vault router",
+    "0xf0Ffdc93b7E186bC2f8CB3dAA75D86d1930A433D": "FHEVM ACL contract",
+    "0x0Ce41686BdC551F930BA1DDeB4637B1368849116": "You (wallet user)",
+    "0x64D3E697543C03AA37639d671A46F521C3b0e6Fe": "RWA Lending deposit batcher",
+    "0x6475e7D437eC86C0dB95F97b603998F712682c92": "RWA Lending redeem batcher",
+    "0xc8971a7ff76A16bB052F118d982985aF23325965": "cRWA Lending shares (confidential vault share token)",
+    "0x5461A9daA6392F8f99AC4825EE1254De00d36Ff0": "RWA Lending ERC-4626 vault",
+    "0x6e4e16009438B869D73991b415C2de103d7F1a66": "Frontier deposit batcher",
+    "0xDA5bF86A820cC74BFFadA78Fe8009932ced50F5d": "Frontier redeem batcher",
+    "0x44F5446cCE7A49553Ba1A0d115c9Bc5E69F21781": "cFrontier shares (confidential vault share token)",
+    "0xAbca19eaBB28E7Af4D4497916e3212E705Bbed59": "Frontier ERC-4626 vault"
+  },
+  "startedAt": 1796647756235,
+  "updatedAt": 1796647878716,
+  "steps": [
+    {
+      "id": "connect-mxd9op9l-1",
+      "kind": "connect",
+      "phase": "setup",
+      "title": "Open the Earn screen",
+      "userText": "Your wallet holds your key on this device. Earn is a screen inside the wallet, nothing leaves your device until you confirm an action.",
+      "partnerText": "The wallet builds one ZamaSDK instance from the user's own signer (viem WalletClient). In embedded mode the key lives in the wallet's storage, which is how a self-custodial wallet signs. In injected mode the same code runs against any EIP-1193 provider.",
+      "startedAt": 1796647756521,
+      "endedAt": 1796647756521,
+      "actor": {
+        "address": "0x0Ce41686BdC551F930BA1DDeB4637B1368849116",
+        "role": "user",
+        "label": "You (wallet user)"
+      },
+      "notes": [
+        "Signer: embedded wallet. The key is held by the wallet on this device (testnet: browser storage) and signs through a viem LocalAccount.",
+        "SDK: @zama-fhe/sdk 3.9.2 with the sepolia preset (relayer https://relayer.testnet.zama.org, no API key on testnet)."
+      ],
+      "grants": []
+    },
+    {
+      "id": "mint-mxd9p5rg-2",
+      "kind": "mint",
+      "phase": "setup",
+      "title": "Get test USDC",
+      "userText": "On the test network we create some test dollars for you. On mainnet this is the USDC you already hold.",
+      "partnerText": "The user calls mint(user, amount) on the Sepolia mock USDC (public ERC-20 with a public mint). Everything here is public: sender, receiver and amount.",
+      "whoCanDecrypt": [
+        "Nothing is encrypted yet. Everyone can see the amount."
+      ],
+      "startedAt": 1796647769406,
+      "endedAt": 1796647776000,
+      "actor": {
+        "address": "0x0Ce41686BdC551F930BA1DDeB4637B1368849116",
+        "role": "user",
+        "label": "You (wallet user)"
+      },
+      "contract": {
+        "address": "0x9b5Cd13b8eFbB58Dc25A05CF411D8056058aDFfF",
+        "name": "USDC (public ERC-20, Sepolia mock)",
+        "fn": "mint"
+      },
+      "tx": {
+        "hash": "0x8f2d25d56878a2e808d7c52d9a4bb239dc4a5b76825345d7f6b2f03f45e482f3",
+        "block": "12288773",
+        "timestamp": 1796647776,
+        "from": "0x0Ce41686BdC551F930BA1DDeB4637B1368849116",
+        "to": "0x9b5Cd13b8eFbB58Dc25A05CF411D8056058aDFfF",
+        "functionName": "mint",
+        "gasUsed": "140988",
+        "status": "success"
+      },
+      "handles": [],
+      "grants": [],
+      "notes": [
+        "Minted 25 test USDC."
+      ]
+    },
+    {
+      "id": "approve-mxd9pzj6-3",
+      "kind": "approve",
+      "phase": "setup",
+      "title": "Allow the private balance to take your USDC",
+      "userText": "A one-time permission so your private balance can take the dollars you choose to make private.",
+      "partnerText": "WrappedToken.shield() picked the approve + wrap path because the mock USDC does not implement ERC-1363. The user calls approve(cUSDC, amount) on USDC. Public.",
+      "whoCanDecrypt": [
+        "Nothing is encrypted. The allowance is public."
+      ],
+      "startedAt": 1796647786712,
+      "endedAt": 1796647788000,
+      "actor": {
+        "address": "0x0Ce41686BdC551F930BA1DDeB4637B1368849116",
+        "role": "user",
+        "label": "You (wallet user)"
+      },
+      "contract": {
+        "address": "0x9b5Cd13b8eFbB58Dc25A05CF411D8056058aDFfF",
+        "name": "USDC (public ERC-20, Sepolia mock)",
+        "fn": "approve"
+      },
+      "tx": {
+        "hash": "0x19abc601835c0c8a56865618f9a23a282d7807228350c5a518647cf79788a78e",
+        "block": "12288774",
+        "timestamp": 1796647788,
+        "from": "0x0Ce41686BdC551F930BA1DDeB4637B1368849116",
+        "to": "0x9b5Cd13b8eFbB58Dc25A05CF411D8056058aDFfF",
+        "functionName": "approve",
+        "gasUsed": "128273",
+        "status": "success"
+      },
+      "handles": [],
+      "grants": []
+    },
+    {
+      "id": "shield-mxd9pzon-4",
+      "kind": "shield",
+      "phase": "setup",
+      "title": "Move dollars into your private balance",
+      "userText": "Your dollars move into your private balance. This move itself is visible, like any normal transfer. From now on, what you hold and what you do with it is hidden.",
+      "partnerText": "The user calls cUSDC.wrap(user, amount). The wrapper pulls the public USDC and mints the same amount as an encrypted euint64 (FHE.asEuint64 of a public number). The minted amount is public in the Wrap event; the resulting balance is a ciphertext handle. Shielding right before depositing shows an upper bound of the deposit, so the wallet should encourage holding a standing private balance.",
+      "whoCanDecrypt": [
+        "Your cUSDC balance is allowed to you (FHE.allow) and to the cUSDC contract (FHE.allowThis). You can decrypt it with a user-decryption permit that names cUSDC.",
+        "The shielded amount itself is public: it is the USDC transfer and the Wrap event.",
+        "cUSDC can add 'observers' with wildcard user-decryption rights over values cUSDC is allowed on (ConfidentialWrapper.addObserver, owner only). observers() is empty on Sepolia and on mainnet cUSDC as of 2026-12-07."
+      ],
+      "startedAt": 1796647786712,
+      "endedAt": 1796647812000,
+      "actor": {
+        "address": "0x0Ce41686BdC551F930BA1DDeB4637B1368849116",
+        "role": "user",
+        "label": "You (wallet user)"
+      },
+      "contract": {
+        "address": "0x7c5BF43B851c1dff1a4feE8dB225b87f2C223639",
+        "name": "cUSDC (confidential USDC wrapper)",
+        "fn": "wrap"
+      },
+      "tx": {
+        "hash": "0x5bcf777dccf6764b75d7b50cf5a27df7d686dbffede9d26a8ce182114b842174",
+        "block": "12288776",
+        "timestamp": 1796647812,
+        "from": "0x0Ce41686BdC551F930BA1DDeB4637B1368849116",
+        "to": "0x7c5BF43B851c1dff1a4feE8dB225b87f2C223639",
+        "functionName": "wrap",
+        "gasUsed": "828724",
+        "status": "success"
+      },
+      "handles": [
+        {
+          "handle": "0x292c71673d18aa34acd4bc507f3842e68ed3434e48ff0000000000aa36a70500",
+          "label": "amount cUSDC minted to You (wallet user); the same handle is also amount minted by the shield (public amount 20000000)",
+          "contract": "0x7c5BF43B851c1dff1a4feE8dB225b87f2C223639"
+        },
+        {
+          "handle": "0x292be8cc6e10de8b066f3f9b01b0c34c96dffad5e4ff0000000000aa36a70500",
+          "label": "cUSDC total supply after this transaction",
+          "contract": "0x7c5BF43B851c1dff1a4feE8dB225b87f2C223639"
+        },
+        {
+          "handle": "0x34722f23f647a232c22e496658e3ed34b13551cd07ff0000000000aa36a70500",
+          "label": "You (wallet user): cUSDC balance after this transaction",
+          "contract": "0x7c5BF43B851c1dff1a4feE8dB225b87f2C223639"
+        }
+      ],
+      "grants": [
+        {
+          "handle": "0x292be8cc6e10de8b066f3f9b01b0c34c96dffad5e4ff0000000000aa36a70500",
+          "handleLabel": "cUSDC total supply after this transaction",
+          "grantee": "0x7c5BF43B851c1dff1a4feE8dB225b87f2C223639",
+          "grantedBy": "0x7c5BF43B851c1dff1a4feE8dB225b87f2C223639",
+          "call": "FHE.allowThis",
+          "persistent": true,
+          "source": "acl-event"
+        },
+        {
+          "handle": "0x34722f23f647a232c22e496658e3ed34b13551cd07ff0000000000aa36a70500",
+          "handleLabel": "You (wallet user): cUSDC balance after this transaction",
+          "grantee": "0x7c5BF43B851c1dff1a4feE8dB225b87f2C223639",
+          "grantedBy": "0x7c5BF43B851c1dff1a4feE8dB225b87f2C223639",
+          "call": "FHE.allowThis",
+          "persistent": true,
+          "source": "acl-event"
+        },
+        {
+          "handle": "0x34722f23f647a232c22e496658e3ed34b13551cd07ff0000000000aa36a70500",
+          "handleLabel": "You (wallet user): cUSDC balance after this transaction",
+          "grantee": "0x0Ce41686BdC551F930BA1DDeB4637B1368849116",
+          "grantedBy": "0x7c5BF43B851c1dff1a4feE8dB225b87f2C223639",
+          "call": "FHE.allow",
+          "persistent": true,
+          "source": "acl-event"
+        },
+        {
+          "handle": "0x292c71673d18aa34acd4bc507f3842e68ed3434e48ff0000000000aa36a70500",
+          "handleLabel": "amount cUSDC minted to You (wallet user); the same handle is also amount minted by the shield (public amount 20000000)",
+          "grantee": "0x0Ce41686BdC551F930BA1DDeB4637B1368849116",
+          "grantedBy": "0x7c5BF43B851c1dff1a4feE8dB225b87f2C223639",
+          "call": "FHE.allow",
+          "persistent": true,
+          "source": "acl-event"
+        },
+        {
+          "handle": "0x292c71673d18aa34acd4bc507f3842e68ed3434e48ff0000000000aa36a70500",
+          "handleLabel": "amount cUSDC minted to You (wallet user); the same handle is also amount minted by the shield (public amount 20000000)",
+          "grantee": "0x7c5BF43B851c1dff1a4feE8dB225b87f2C223639",
+          "grantedBy": "0x7c5BF43B851c1dff1a4feE8dB225b87f2C223639",
+          "call": "FHE.allowThis",
+          "persistent": true,
+          "source": "acl-event"
+        },
+        {
+          "handle": "0x",
+          "handleLabel": "minted amount",
+          "grantee": "0x0000000000000000000000000000000000000000",
+          "grantedBy": "0x0000000000000000000000000000000000000000",
+          "call": "FHE.allowTransient",
+          "persistent": false,
+          "source": "contract-source",
+          "granteeText": "You (msg.sender of wrap)",
+          "byText": "cUSDC",
+          "why": "ERC7984ERC20Wrapper.wrap returns the minted handle to the caller with FHE.allowTransient."
+        }
+      ],
+      "notes": [
+        "Shielded 20 USDC into cUSDC. The amount is public."
+      ]
+    },
+    {
+      "id": "permit-mxd9q4rt-5",
+      "kind": "permit",
+      "phase": "setup",
+      "title": "Allow this device to show your private amounts",
+      "userText": "You sign a message (no transaction, no fee) so this device can show you your private amounts for the next days. Nobody else gains access.",
+      "partnerText": "The SDK generates a transport key pair (ML-KEM) in the wallet's storage and asks the user to sign an EIP-712 permit that names the contracts it covers, a start time and a duration in days. The permit gives nothing on-chain. It lets the relayer ask the KMS to re-encrypt, under the transport public key, only those handles on which both the user and the named contract are allowed in the ACL.",
+      "whoCanDecrypt": [
+        "No new access. The permit only lets this device ask for values the ACL already allows to the user."
+      ],
+      "startedAt": 1796647823123,
+      "endedAt": 1796647823273,
+      "actor": {
+        "address": "0x0Ce41686BdC551F930BA1DDeB4637B1368849116",
+        "role": "user",
+        "label": "You (wallet user)"
+      },
+      "notes": [
+        "EIP-712 permit signed by you for 7 contracts: cUSDC (confidential USDC wrapper), cRWA Lending shares (confidential vault share token), RWA Lending deposit batcher, RWA Lending redeem batcher, cFrontier shares (confidential vault share token), Frontier deposit batcher, Frontier redeem batcher.",
+        "Default validity in SDK 3.9.2: 30 days (permitTTL). The signature and the transport private key stay in this device's storage and are not part of this log."
+      ],
+      "grants": []
+    },
+    {
+      "id": "decrypt-mxd9rbjw-6",
+      "kind": "decrypt",
+      "phase": "deposit",
+      "title": "Show your private amounts",
+      "userText": "Your device shows you your private amounts. Only you see them.",
+      "partnerText": "User decryption: the SDK sends the handles, the signed permit and the transport public key to the relayer. The relayer forwards the request to the Zama KMS, which checks the ACL (the user and the contract must both be allowed on each handle) and returns the values re-encrypted under the transport key. The SDK decrypts them locally. The relayer and the KMS see ciphertexts only.",
+      "whoCanDecrypt": [
+        "These values were allowed to you by FHE.allow in the transactions above, and to the contract named in the request. That pair is what the KMS checks.",
+        "Shown in clear here only because this is our own recorded run."
+      ],
+      "startedAt": 1796647875306,
+      "endedAt": 1796647878716,
+      "actor": {
+        "role": "relayer-kms",
+        "label": "You, through the relayer and the KMS (no transaction)"
+      },
+      "handles": [
+        {
+          "handle": "0x34722f23f647a232c22e496658e3ed34b13551cd07ff0000000000aa36a70500",
+          "label": "your cUSDC balance",
+          "contract": "0x7c5BF43B851c1dff1a4feE8dB225b87f2C223639"
+        }
+      ],
+      "decryptions": [
+        {
+          "who": "0x0Ce41686BdC551F930BA1DDeB4637B1368849116",
+          "how": "user-decryption",
+          "what": [
+            {
+              "handle": "0x34722f23f647a232c22e496658e3ed34b13551cd07ff0000000000aa36a70500",
+              "label": "your cUSDC balance",
+              "contract": "0x7c5BF43B851c1dff1a4feE8dB225b87f2C223639"
+            }
+          ],
+          "result": {
+            "0x34722f23f647a232c22e496658e3ed34b13551cd07ff0000000000aa36a70500": "20000000"
+          },
+          "at": 1796647878716,
+          "durationMs": 3410
+        }
+      ],
+      "grants": []
+    }
+  ]
+}

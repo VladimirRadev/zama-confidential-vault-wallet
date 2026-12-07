@@ -51,6 +51,10 @@ export function EarnScreen({ signer, decryptSink, onDisconnect, singleThread }: 
     [sdk, vaults, signer, recorder, decryptSink],
   );
 
+  useEffect(() => {
+    flow.recordConnect(signer.mode);
+  }, [flow, signer.mode]);
+
   const [busy, setBusy] = useState<string | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [eth, setEth] = useState<bigint | null>(null);

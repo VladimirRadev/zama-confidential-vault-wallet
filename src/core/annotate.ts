@@ -46,7 +46,11 @@ const CALLS = parseAbi([
   "function recover(uint256 batchId, address account)",
   "function unwrap(address from, address to, bytes32 encryptedAmount, bytes inputProof)",
   "function finalizeUnwrap(bytes32 unwrapRequestId, uint64 unwrapAmountCleartext, bytes decryptionProof)",
+  "function aggregate3((address target, bool allowFailure, bytes callData)[] calls)",
 ]);
+
+/** Multicall3: the keepers batch their dispatch, callback and claim calls for many batchers through it. */
+export const MULTICALL3: Address = "0xcA11bde05977b3631167028862bE2a173976CA11";
 
 const READS = parseAbi([
   "function confidentialBalanceOf(address account) view returns (bytes32)",
@@ -62,6 +66,7 @@ export function baseLabels(user: Address): Record<string, string> {
     [getAddress(CUSDC)]: "cUSDC (confidential USDC wrapper)",
     [getAddress(VAULT_ROUTER)]: "Vault router",
     [getAddress(ACL_ADDRESS)]: "FHEVM ACL contract",
+    [getAddress(MULTICALL3)]: "Multicall3 (batches the keeper's calls)",
     [getAddress(user)]: "You (wallet user)",
   };
   for (const v of Object.values(VAULT_INFO)) {
@@ -91,12 +96,18 @@ export interface AnnotateContext {
 
 export interface Annotation {
   tx: TxInfo;
+  /** When the transaction is a Multicall3 batch: the inner calls to the focused contract. */
+  inner?: { target: Address; functionName: string; args: readonly unknown[] }[];
+  /** Number of inner calls in the Multicall3 batch (all targets). */
+  innerCount?: number;
   grants: AccessGrant[];
   handles: HandleInfo[];
   publicDecryptions: HandleInfo[];
   joined: { batcher: Address; batchId: bigint; account: Address; amount: Hex }[];
   dispatchCleartext?: { batchId: bigint; cleartext: bigint };
   unwrapFinalized?: { cleartext: bigint; handle: Hex };
+  /** Every UnwrapFinalized in the receipt: token, receiver and cleartext (the keeper's callback finalizes the batch's unwrap). */
+  unwrapsFinalized: { token: Address; receiver: Address; cleartext: bigint; handle: Hex }[];
   unwrapRequested?: { handle: Hex; receiver: Address };
   wrapped?: { to: Address; amount: bigint; handle: Hex };
 }
@@ -107,7 +118,7 @@ export interface Annotation {
  * them against this transaction's events and against the balance, position and batch-total
  * handles read at the transaction's block.
  */
-export async function annotateTx(ctx: AnnotateContext, hash: Hex): Promise<Annotation> {
+export async function annotateTx(ctx: AnnotateContext, hash: Hex, focus?: Address): Promise<Annotation> {
   const { publicClient, user, labels } = ctx;
   const [receipt, tx] = await Promise.all([
     publicClient.getTransactionReceipt({ hash }),
@@ -115,6 +126,8 @@ export async function annotateTx(ctx: AnnotateContext, hash: Hex): Promise<Annot
   ]);
   const block = await publicClient.getBlock({ blockNumber: receipt.blockNumber });
   let functionName: string | undefined;
+  let innerCount: number | undefined;
+  const inner: NonNullable<Annotation["inner"]> = [];
   let dispatchCleartext: Annotation["dispatchCleartext"];
   try {
     const decoded = decodeFunctionData({ abi: CALLS as Abi, data: tx.input });
@@ -122,6 +135,23 @@ export async function annotateTx(ctx: AnnotateContext, hash: Hex): Promise<Annot
     if (decoded.functionName === "dispatchBatchCallback") {
       const [batchId, cleartext] = decoded.args as [bigint, bigint, Hex];
       dispatchCleartext = { batchId, cleartext };
+    }
+    if (decoded.functionName === "aggregate3") {
+      const calls = (decoded.args as [{ target: Address; allowFailure: boolean; callData: Hex }[]])[0];
+      innerCount = calls.length;
+      for (const c of calls) {
+        if (focus && getAddress(c.target) !== getAddress(focus)) continue;
+        try {
+          const d = decodeFunctionData({ abi: CALLS as Abi, data: c.callData });
+          inner.push({ target: getAddress(c.target), functionName: d.functionName, args: d.args ?? [] });
+          if (d.functionName === "dispatchBatchCallback") {
+            const [batchId, cleartext] = d.args as [bigint, bigint, Hex];
+            dispatchCleartext = { batchId, cleartext };
+          }
+        } catch {
+          inner.push({ target: getAddress(c.target), functionName: c.callData.slice(0, 10), args: [] });
+        }
+      }
     }
   } catch {
     functionName = undefined;
@@ -140,6 +170,7 @@ export async function annotateTx(ctx: AnnotateContext, hash: Hex): Promise<Annot
   const publicBy = new Map<Hex, Address>();
   const joined: Annotation["joined"] = [];
   let unwrapFinalized: Annotation["unwrapFinalized"];
+  const unwrapsFinalized: Annotation["unwrapsFinalized"] = [];
   let unwrapRequested: Annotation["unwrapRequested"];
   let wrapped: Annotation["wrapped"];
 
@@ -199,6 +230,7 @@ export async function annotateTx(ctx: AnnotateContext, hash: Hex): Promise<Annot
         break;
       case "UnwrapFinalized":
         unwrapFinalized = { cleartext: a.cleartextAmount as bigint, handle: a.encryptedAmount as Hex };
+        unwrapsFinalized.push({ token: emitter, receiver: getAddress(a.receiver as string), cleartext: a.cleartextAmount as bigint, handle: a.encryptedAmount as Hex });
         break;
     }
   }
@@ -255,7 +287,15 @@ export async function annotateTx(ctx: AnnotateContext, hash: Hex): Promise<Annot
     else name(handle, "intermediate value inside this transaction", list[0]);
   }
 
-  const grants: AccessGrant[] = allowed.map((g) => ({
+  // In a keeper's Multicall3 batch most grants belong to other vaults: keep only the handles that
+  // the focused batcher or the user is allowed on (with every grant on those handles).
+  let relevant: Set<Hex> | undefined;
+  if (focus && innerCount !== undefined) {
+    const keep = new Set([getAddress(focus), getAddress(user)]);
+    relevant = new Set(allowed.filter((g) => keep.has(g.account) || keep.has(g.caller)).map((g) => g.handle));
+  }
+  const isRelevant = (h: Hex) => !relevant || relevant.has(h);
+  const grants: AccessGrant[] = allowed.filter((g) => isRelevant(g.handle)).map((g) => ({
     handle: g.handle,
     handleLabel: names.get(g.handle)?.label ?? "value",
     grantee: g.account,
@@ -264,8 +304,8 @@ export async function annotateTx(ctx: AnnotateContext, hash: Hex): Promise<Annot
     persistent: true,
     source: "acl-event",
   }));
-  const publicDecryptions = publicHandles.map((h) => names.get(h) ?? { handle: h, label: "value made publicly decryptable" });
-  for (const h of publicHandles)
+  const publicDecryptions = publicHandles.filter(isRelevant).map((h) => names.get(h) ?? { handle: h, label: "value made publicly decryptable" });
+  for (const h of publicHandles.filter(isRelevant))
     grants.push({
       handle: h,
       handleLabel: names.get(h)?.label ?? "value made publicly decryptable",
@@ -288,11 +328,14 @@ export async function annotateTx(ctx: AnnotateContext, hash: Hex): Promise<Annot
       status: receipt.status,
     },
     grants,
-    handles: [...names.values()].filter((h) => byHandle.has(h.handle) || publicHandles.includes(h.handle) || joined.some((j) => j.amount === h.handle)),
+    handles: [...names.values()].filter((h) => isRelevant(h.handle) && (byHandle.has(h.handle) || publicHandles.includes(h.handle) || joined.some((j) => j.amount === h.handle))),
+    inner: inner.length ? inner : undefined,
+    innerCount,
     publicDecryptions,
     joined,
     dispatchCleartext,
     unwrapFinalized,
+    unwrapsFinalized,
     unwrapRequested,
     wrapped,
   };

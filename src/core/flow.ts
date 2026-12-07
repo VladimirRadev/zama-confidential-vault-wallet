@@ -1,5 +1,5 @@
 import { getAddress, parseAbi, zeroHash, type Address, type Hex, type PublicClient, type WalletClient } from "viem";
-import type { ZamaSDK } from "@zama-fhe/sdk";
+import { NotEntitledError, type ZamaSDK } from "@zama-fhe/sdk";
 import type { BatchRef, VaultClient } from "@zama-fhe/sdk/vaults";
 import { CUSDC, USDC, USDC_GROUP, VAULT_INFO, VAULT_ROUTER, vaultByBatcher, type VaultId } from "./addresses";
 import { annotateTx, labelOf, type Annotation } from "./annotate";
@@ -61,8 +61,16 @@ export class EarnFlow {
     return this.run.steps.flatMap((s) => s.batches ?? []).filter((b, i, all) => all.findIndex((x) => x.batcher === b.batcher && x.batchId === b.batchId) === i);
   }
 
-  async #annotate(hash: Hex): Promise<Annotation> {
-    return annotateTx({ publicClient: this.d.publicClient, user: this.d.account, labels: this.run.labels, batches: this.#batches() }, hash);
+  #annotations = new Map<string, Promise<Annotation>>();
+
+  async #annotate(hash: Hex, focus?: Address): Promise<Annotation> {
+    const key = `${hash}:${focus ?? ""}`;
+    if (!this.#annotations.has(key))
+      this.#annotations.set(
+        key,
+        annotateTx({ publicClient: this.d.publicClient, user: this.d.account, labels: this.run.labels, batches: this.#batches() }, hash, focus),
+      );
+    return this.#annotations.get(key)!;
   }
 
   #step(kind: StepKind, phase: Phase, fields: Partial<RunStep> & Pick<RunStep, "actor">): RunStep {
@@ -102,13 +110,20 @@ export class EarnFlow {
     return { address: this.d.account, role: "user", label: "You (wallet user)" };
   }
 
-  async #recordTx(kind: StepKind, phase: Phase, hash: Hex, extra: Partial<RunStep> = {}, startedAt?: number) {
-    const a = await this.#annotate(hash);
-    const contractName = labelOf(this.run.labels, a.tx.to);
+  async #recordTx(kind: StepKind, phase: Phase, hash: Hex, extra: Partial<RunStep> = {}, startedAt?: number, focus?: Address) {
+    const a = await this.#annotate(hash, focus);
+    const viaMulticall = a.innerCount !== undefined && focus;
+    const contract = viaMulticall
+      ? {
+          address: focus,
+          name: labelOf(this.run.labels, focus),
+          fn: `${[...new Set(a.inner?.map((c) => c.functionName))].join(", ") || "?"}, one of ${a.innerCount} calls batched in Multicall3.aggregate3`,
+        }
+      : { address: a.tx.to, name: labelOf(this.run.labels, a.tx.to), fn: a.tx.functionName ?? "?" };
     return this.d.recorder.add(
       this.#step(kind, phase, {
         actor: extra.actor ?? this.#you(),
-        contract: { address: a.tx.to, name: contractName, fn: a.tx.functionName ?? "?" },
+        contract,
         tx: a.tx,
         handles: a.handles,
         grants: a.grants,
@@ -120,6 +135,24 @@ export class EarnFlow {
   }
 
   // ---------------- setup ----------------
+
+  /** Opens a run log with the signer setup, so the replay starts by saying who holds the key. */
+  recordConnect(mode: "embedded" | "injected" | "node-script") {
+    if (this.run.steps.length > 0) return;
+    this.d.recorder.add(
+      this.#step("connect", "setup", {
+        actor: this.#you(),
+        notes: [
+          mode === "embedded"
+            ? "Signer: embedded wallet. The key is held by the wallet on this device (testnet: browser storage) and signs through a viem LocalAccount."
+            : mode === "injected"
+              ? "Signer: browser wallet over EIP-1193 (viem custom transport)."
+              : "Signer: Node script with a local key.",
+          "SDK: @zama-fhe/sdk 3.9.2 with the sepolia preset (relayer https://relayer.testnet.zama.org, no API key on testnet).",
+        ],
+      }),
+    );
+  }
 
   async publicUsdcBalance(): Promise<bigint> {
     return this.d.publicClient.readContract({ address: USDC, abi: MOCK_USDC, functionName: "balanceOf", args: [this.d.account] });
@@ -190,7 +223,19 @@ export class EarnFlow {
   async decryptAll(phase: Phase = "deposit") {
     const t0 = Date.now();
     const handles = await this.#ownHandles();
-    const values = await this.d.sdk.decryption.decryptValues(handles.map((h) => ({ encryptedValue: h.handle, contractAddress: h.contract! })));
+    const inputs = handles.map((h) => ({ encryptedValue: h.handle, contractAddress: h.contract! }));
+    // A grant made in the last few seconds may not have reached the KMS yet (the ACL is copied from
+    // the chain to the gateway). The SDK reports that as NotEntitledError, so retry for a minute.
+    let values: Awaited<ReturnType<typeof this.d.sdk.decryption.decryptValues>> | undefined;
+    for (let attempt = 0; ; attempt++) {
+      try {
+        values = await this.d.sdk.decryption.decryptValues(inputs);
+        break;
+      } catch (e) {
+        if (!(e instanceof NotEntitledError) || attempt >= 6) throw e;
+        await new Promise((r) => setTimeout(r, 10_000));
+      }
+    }
     const result: Record<string, string> = {};
     for (const h of handles) result[h.handle] = String(values[h.handle]);
     const ev: DecryptionEvent = { who: this.d.account, how: "user-decryption", what: handles, result, at: Date.now(), durationMs: Date.now() - t0 };
@@ -241,11 +286,15 @@ export class EarnFlow {
       dispatchableAt: Number(open.find((o) => o.vaultId === b.vaultId && o.batchId === b.batchId)?.dispatchableAt ?? 0n) || undefined,
     }));
     const hash = out.txHashes[out.txHashes.length - 1]!;
+    const decryptions = this.#takeSdkDecrypts(t0);
     return this.#recordTx("deposit", "deposit", hash, {
       batches,
       chosenVaultId: vaultId,
-      decryptions: this.#takeSdkDecrypts(t0),
+      decryptions,
       notes: [
+        decryptions.length
+          ? "Balance check: the SDK decrypted your cUSDC balance before sending (a transfer above the balance would move zero instead of reverting)."
+          : "Balance check: the SDK checked your cUSDC balance through its decrypt cache (the balance handle had not changed since it was last decrypted), so no relayer request was needed.",
         `Chosen vault: ${VAULT_INFO[vaultId].label}. Amount: ${fmt(amount)} cUSDC. Decoy leg: ${batches.filter((b) => b.vaultId !== vaultId).map((b) => VAULT_INFO[b.vaultId as VaultId].label).join(", ")} (encrypted zero).`,
         "The SDK returned one batch per leg. The wallet stores all of them (needed to read, claim or cancel) in the user's own storage only.",
       ],
@@ -310,32 +359,47 @@ export class EarnFlow {
         const keeperActor = (from: Address): RunStep["actor"] =>
           getAddress(from) === getAddress(this.d.account) ? this.#you() : { address: from, role: "keeper", label: "Keeper (protocol operator service)" };
         const record = async (kind: StepKind, hash: Hex, from: Address, ts: number, extra: Partial<RunStep> = {}) => {
-          if (this.d.recorder.hasTx(hash)) return;
+          if (this.d.recorder.hasTx(hash)) {
+            // One keeper transaction can serve several batches: list this leg on the existing step too.
+            const existing = this.run.steps.find((s) => s.tx?.hash.toLowerCase() === hash.toLowerCase());
+            if (existing && !existing.batches?.some((b) => b.batcher === leg.batcher && b.batchId === leg.batchId))
+              this.d.recorder.update(existing.id, { batches: [...(existing.batches ?? []), { ...leg, ...extra.batches?.[0] }] });
+            return;
+          }
           if (getAddress(from) !== getAddress(this.d.account)) this.d.recorder.label(from, "Keeper (protocol operator service)");
           const prev = this.#lastEventTime(join, leg);
           if (isChosen && prev) this.#addWait(join, leg, kind, prev, ts * 1000);
-          await this.#recordTx(kind, phase, hash, {
-            actor: keeperActor(from),
-            title: `${COPY[kind].title} (${info.label}, ${tag})`,
-            batches: [{ ...leg, ...extra.batches?.[0] }],
-            ...extra,
-          });
+          await this.#recordTx(
+            kind,
+            phase,
+            hash,
+            {
+              actor: keeperActor(from),
+              title: `${COPY[kind].title} (${info.label}, ${tag})`,
+              batches: [{ ...leg, ...extra.batches?.[0] }],
+              ...extra,
+            },
+            undefined,
+            leg.batcher,
+          );
           added++;
         };
         if (ev.dispatched) await record("dispatch", ev.dispatched.hash, ev.dispatched.from, ev.dispatched.timestamp, { batches: [{ ...leg, state: "dispatched" }] });
         if (ev.finalized) {
-          const a = await this.#annotate(ev.finalized.hash);
+          const a = await this.#annotate(ev.finalized.hash, leg.batcher);
+          const total = a.dispatchCleartext?.cleartext ?? a.unwrapsFinalized.find((u) => getAddress(u.receiver) === getAddress(leg.batcher))?.cleartext;
           await record("finalize", ev.finalized.hash, ev.finalized.from, ev.finalized.timestamp, {
-            batches: [{ ...leg, state: "finalized", exchangeRate: ev.finalized.exchangeRate.toString(), cleartextTotal: a.dispatchCleartext?.cleartext.toString() }],
-            decryptions: [{ who: "anyone", how: "public-decryption", what: [{ handle: "0x", label: `total of ${info.label} ${leg.direction} batch #${leg.batchId}` }], result: { total: a.dispatchCleartext?.cleartext.toString() ?? "?" }, at: ev.finalized.timestamp * 1000, note: "Fetched by the keeper from the relayer (public decryption with KMS signatures) and passed in the calldata." }],
-            notes: [`Batch total (public): ${fmt(a.dispatchCleartext?.cleartext ?? 0n)}. Exchange rate: ${(Number(ev.finalized.exchangeRate) / 1e6).toFixed(6)} output units per input unit.`],
+            batches: [{ ...leg, state: "finalized", exchangeRate: ev.finalized.exchangeRate.toString(), cleartextTotal: total?.toString() }],
+            decryptions: [{ who: "anyone", how: "public-decryption", what: [{ handle: "0x", label: `total of ${info.label} ${leg.direction} batch #${leg.batchId}` }], result: { total: total?.toString() ?? "?" }, at: ev.finalized.timestamp * 1000, note: "Fetched by the keeper from the relayer (public decryption with KMS signatures) and passed in the calldata of dispatchBatchCallback." }],
+            notes: [`Batch total (public): ${total === undefined ? "?" : fmt(total)}. Exchange rate: ${(Number(ev.finalized.exchangeRate) / 1e6).toFixed(6)} output units per input unit.`],
           });
         }
         if (ev.canceled) {
-          const a = await this.#annotate(ev.canceled.hash);
+          const a = await this.#annotate(ev.canceled.hash, leg.batcher);
+          const total = a.dispatchCleartext?.cleartext ?? a.unwrapsFinalized.find((u) => getAddress(u.receiver) === getAddress(leg.batcher))?.cleartext;
           await record("cancel", ev.canceled.hash, ev.canceled.from, ev.canceled.timestamp, {
-            batches: [{ ...leg, state: "canceled", cleartextTotal: a.dispatchCleartext?.cleartext.toString() }],
-            decryptions: [{ who: "anyone", how: "public-decryption", what: [{ handle: "0x", label: `total of ${info.label} ${leg.direction} batch #${leg.batchId}` }], result: { total: a.dispatchCleartext?.cleartext.toString() ?? "?" }, at: ev.canceled.timestamp * 1000 }],
+            batches: [{ ...leg, state: "canceled", cleartextTotal: total?.toString() }],
+            decryptions: [{ who: "anyone", how: "public-decryption", what: [{ handle: "0x", label: `total of ${info.label} ${leg.direction} batch #${leg.batchId}` }], result: { total: total?.toString() ?? "?" }, at: ev.canceled.timestamp * 1000, note: "Fetched by the keeper from the relayer and passed in the calldata of dispatchBatchCallback. A total of 0 cancels the batch." }],
           });
         }
         for (const c of ev.claims) await record("claim", c.hash, c.from, c.timestamp, { batches: [{ ...leg, state: "finalized" }] });
