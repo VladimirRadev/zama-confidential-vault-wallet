@@ -1,7 +1,7 @@
 # Larkspur Wallet Earn: private stablecoin yield on Zama confidential vaults
 
 - **Hosted app (live + demo replay):** https://vladimirradev.github.io/zama-confidential-vault-wallet/ (demo replay without a wallet: https://vladimirradev.github.io/zama-confidential-vault-wallet/#/demo)
-- **Video walkthrough (6 to 8 min):** _link to be added_
+- **Video walkthrough (7 min 20 s):** [zama-larkspur-walkthrough.mp4](https://github.com/VladimirRadev/zama-confidential-vault-wallet/releases/download/v1.0-walkthrough/zama-larkspur-walkthrough.mp4) (release [v1.0-walkthrough](https://github.com/VladimirRadev/zama-confidential-vault-wallet/releases/tag/v1.0-walkthrough))
   The narration in the video is Vladimir's AI avatar (his own face and voice model).
 
 Larkspur Wallet is a **fictional** self-custodial wallet. This repository is its "Earn" screen: a user moves USDC into a private
